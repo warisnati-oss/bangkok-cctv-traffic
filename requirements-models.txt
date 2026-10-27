@@ -1,0 +1,12 @@
+# vehicle-counting experiments (src/vehicle_counting, vc_e01-vc_e06); install in a separate environment:
+#   python -m venv .venv-rfdetr && .venv-rfdetr/bin/pip install -r requirements-models.txt
+# vc_e01/vc_e02 teachers (YOLO, Grounding DINO tests) also use ultralytics, transformers and opencv
+torch==2.14.1
+rfdetr[train]==1.11.2
+ultralytics==8.4.175
+transformers==5.13.1
+opencv-python==5.0.0.93
+pandas==3.1.0
+numpy==2.5.4
+pyarrow==26.0.0
+pillow==13.0.0

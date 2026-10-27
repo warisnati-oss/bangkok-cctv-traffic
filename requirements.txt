@@ -1,0 +1,11 @@
+# pipeline (cleaning, scraping, analyses, dashboard data): python run_pipeline.py
+# versions as tested on macOS, Python 3.12
+pandas==3.0.6
+numpy==2.5.4
+pyarrow==26.0.0
+pillow==12.3.0
+matplotlib==3.11.2
+scikit-learn==1.9.1
+scipy==1.18.1
+shapely==2.2.0
+requests==2.34.2
