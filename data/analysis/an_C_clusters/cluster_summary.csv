@@ -1,0 +1,4 @@
+cluster,cameras,am_peak_7_9,midday_11_14,pm_peak_16_18,night_19_21,weekend_vs_weekday_morning,weekend_vs_weekday_afternoon,nearest_rail_m,n_school_500m,n_mall_500m,n_market_500m,n_hospital_500m,n_rail_500m,mean_count,footbridge,intersection,roadside,top_districts
+0,6,1.284,0.962,1.799,0.425,0.536,0.591,1399.0,0.833,0.0,0.167,0.0,0.0,5.379,2,1,3,"Dusit, Sathon, Yan Nawa"
+1,36,1.053,1.021,1.342,0.846,0.769,0.831,394.0,1.222,1.472,1.056,0.5,0.75,13.531,16,18,2,"Chatuchak, Thon Buri, Huai Khwang"
+2,58,1.239,1.16,1.156,0.498,0.737,0.831,534.0,1.724,0.966,1.448,0.328,0.483,12.486,17,28,13,"Phra Nakhon, Chatuchak, Dusit"

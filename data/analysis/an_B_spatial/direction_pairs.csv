@@ -1,0 +1,13 @@
+site_id,location,cam_a,dir_a,am_pm_a,cam_b,dir_b,am_pm_b,opposite_asymmetry,gap
+16,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,136,From Lat Phrao Intersection towards Ratchada-Lat Phrao Intersection,0.7,137,From Ratchada-Lat Phrao Intersection towards Lat Phrao Intersection,0.98,False,0.28
+23,Footbridge in front of Chatuchak Park on Phahon Yothin Road,176,From Lat Phrao Intersection towards Kamphaeng Phet Intersection,0.53,177,From Kamphaeng Phet Intersection towards Lat Phrao Intersection,0.81,False,0.28
+34,Footbridge near The Criminal Court on Ratchadaphisek Road,224,From Ratchayothin Intersection towards Ratchada-Lat Phrao Intersection,1.03,225,From Ratchada-Lat Phrao Intersection towards Ratchayothin Intersection,1.31,False,0.28
+62,Silom-Naradhiwas Intersection,603,From Surasak Intersection,0.77,604,Towards Sala Daeng Intersection,0.94,False,0.17
+46,Thewet Intersection,370,Towards Pracha Kasem Intersection,1.12,371,Towards Makkhawan Intersection,1.28,False,0.16
+14,Footbridge near Soi Ratchadaphisek 30 on Ratchadaphisek Road,126,From Ratchayothin Intersection towards Ratchada-Lat Phrao Intersection,1.35,127,From Ratchada-Lat Phrao Intersection towards Ratchayothin Intersection,1.5,False,0.15
+74,Footbridge in front of Wat Suwan,1078,From Khlong San Intersection,0.79,1132,From Charoen Nakhon Tai Intersection,0.66,False,0.13
+3,Buk Khalo Intersection (Charoen Nakhon Road side),26,From Charoen Nakhon Intersection,1.04,1195,From Charoen Nakhon Road,0.98,True,0.06
+11,near the police box on Thiam Ruam Mit Road,112,From Thiam Ruam Mit Road,0.87,1408,From Huai Khwang Intersection,0.83,False,0.04
+7,"Near Thanachart Bank Public Company Limited,Branch Bang Khunphrom on Sam Sen Road",70,From Thewet Intersection,1.45,1361,From Bangkhunprom Intersection,1.42,False,0.03
+24,Footbridge in front of PHYATHAI HOSPITAL 2 on Phahon Yothin Road,178,From Saphan Khwai Intersection towards Victory Monument,1.24,179,From Victory Monument towards Saphan Khwai Intersection,1.22,False,0.02
+37,Opposite Chitralada Palace on Rama 5 Road,233,From Ratchawithi Intersection towards Wat Benchamabophit Intersection,1.16,1063,From Wat Benchamabophit,1.16,False,0.0

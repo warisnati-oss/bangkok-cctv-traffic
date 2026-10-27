@@ -1,0 +1,62 @@
+{
+  "n_cameras": 100,
+  "n_tests": 30,
+  "ci_excludes_0": [
+    {
+      "outcome": "morning_rush",
+      "context": "malls",
+      "spearman": -0.345,
+      "ci_lo": -0.522,
+      "ci_hi": -0.161,
+      "ci_excludes_0": true
+    },
+    {
+      "outcome": "motorcycle_share",
+      "context": "markets",
+      "spearman": 0.297,
+      "ci_lo": 0.097,
+      "ci_hi": 0.481,
+      "ci_excludes_0": true
+    },
+    {
+      "outcome": "night_ratio",
+      "context": "hospitals",
+      "spearman": 0.239,
+      "ci_lo": 0.047,
+      "ci_hi": 0.417,
+      "ci_excludes_0": true
+    },
+    {
+      "outcome": "weekend_ratio",
+      "context": "log_dist_rail",
+      "spearman": -0.23,
+      "ci_lo": -0.422,
+      "ci_hi": -0.026,
+      "ci_excludes_0": true
+    },
+    {
+      "outcome": "night_ratio",
+      "context": "malls",
+      "spearman": 0.229,
+      "ci_lo": 0.037,
+      "ci_hi": 0.406,
+      "ci_excludes_0": true
+    },
+    {
+      "outcome": "morning_rush",
+      "context": "log_dist_rail",
+      "spearman": 0.227,
+      "ci_lo": 0.015,
+      "ci_hi": 0.423,
+      "ci_excludes_0": true
+    },
+    {
+      "outcome": "night_ratio",
+      "context": "log_dist_rail",
+      "spearman": -0.226,
+      "ci_lo": -0.405,
+      "ci_hi": -0.03,
+      "ci_excludes_0": true
+    }
+  ]
+}

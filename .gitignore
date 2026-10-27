@@ -1,0 +1,24 @@
+# environments
+.venv-*/
+__pycache__/
+*.pyc
+.DS_Store
+
+# raw images (1.6 GB, course Google Drive) and model weights
+dataset/
+*.pt
+*.pth
+data/vehicle_counting/weights/
+
+# large intermediate outputs: pseudo-label images, training runs, logs
+data/vehicle_counting/vc_e01_teacher_benchmark/
+data/vehicle_counting/vc_e02_teacher_ensemble/
+data/vehicle_counting/vc_e03_pseudo_labels/
+data/vehicle_counting/vc_e04_student_training/
+data/vehicle_counting/vc_e05_full_training/*
+!data/vehicle_counting/vc_e05_full_training/results/
+data/vehicle_counting/vc_e06_count_all/checks/
+*.log
+
+# CSV twins of the parquet tables (same content)
+data/processed/*.csv

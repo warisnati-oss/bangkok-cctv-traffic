@@ -1,0 +1,329 @@
+{
+  "busiest_cameras_mean_count": {
+    "277": {
+      "location_en": "Footbridge near Soi Rang Nam on Phayathai Road",
+      "mean_count": 30.8
+    },
+    "112": {
+      "location_en": "near the police box on Thiam Ruam Mit Road",
+      "mean_count": 30.7
+    },
+    "11": {
+      "location_en": "Traffic Lights near Soi Rajavithi 6 on Rajavithi Road",
+      "mean_count": 27.4
+    },
+    "26": {
+      "location_en": "Buk Khalo Intersection (Charoen Nakhon Road side)",
+      "mean_count": 24.0
+    },
+    "75": {
+      "location_en": "Under the overpass on Narathiwas Road",
+      "mean_count": 24.0
+    }
+  },
+  "strongest_evening_rush_cameras": {
+    "196": {
+      "location_en": "Footbridge in front of Makro on Narathiwas Road",
+      "pm_rel": 2.42
+    },
+    "170": {
+      "location_en": "Footbridge near Nawati Somdet Ya Hospital on Phahon Yothin Road",
+      "pm_rel": 2.21
+    },
+    "141": {
+      "location_en": "Footbridge in front of PTT Public Company Limited near Soi Vibhavadi Rangsit 11 on Vibhavadi Rangsit Road",
+      "pm_rel": 2.18
+    },
+    "206": {
+      "location_en": "Footbridge near Soi Narathiwas 20 on Narathiwas Road",
+      "pm_rel": 2.0
+    },
+    "1076": {
+      "location_en": "Footbridge near Soi Thoet Thai 21 on Ratchaphruek Road",
+      "pm_rel": 1.93
+    }
+  },
+  "weakest_evening_rush_cameras": {
+    "572": {
+      "location_en": "Borommaratchachonnani Elevated Road (Taling Chan on-ramp)",
+      "pm_rel": 0.83
+    },
+    "301": {
+      "location_en": "Aoo Tong Nok Intersection",
+      "pm_rel": 0.88
+    },
+    "412": {
+      "location_en": "Phra Athit Road",
+      "pm_rel": 0.9
+    },
+    "395": {
+      "location_en": "Sao Chingcha Intersection",
+      "pm_rel": 0.97
+    },
+    "1815": {
+      "location_en": "Rama 9 Intersection",
+      "pm_rel": 0.99
+    }
+  },
+  "roads": {
+    "Phetchaburi Road": {
+      "cameras": 3,
+      "mean_count": 16.48,
+      "am_rel": 1.02,
+      "pm_rel": 1.29
+    },
+    "Lat Phrao Road": {
+      "cameras": 4,
+      "mean_count": 15.14,
+      "am_rel": 1.13,
+      "pm_rel": 1.29
+    },
+    "Narathiwas Road": {
+      "cameras": 3,
+      "mean_count": 11.64,
+      "am_rel": 1.21,
+      "pm_rel": 1.91
+    },
+    "Ratchadaphisek Road": {
+      "cameras": 11,
+      "mean_count": 11.28,
+      "am_rel": 1.32,
+      "pm_rel": 1.29
+    },
+    "Phahon Yothin Road": {
+      "cameras": 8,
+      "mean_count": 9.05,
+      "am_rel": 1.29,
+      "pm_rel": 1.43
+    }
+  },
+  "districts": {
+    "Ratchathewi": {
+      "cameras": 6,
+      "mean_count": 19.85,
+      "am_rel": 1.1,
+      "pm_rel": 1.24
+    },
+    "Huai Khwang": {
+      "cameras": 4,
+      "mean_count": 19.04,
+      "am_rel": 1.09,
+      "pm_rel": 1.39
+    },
+    "Thon Buri": {
+      "cameras": 7,
+      "mean_count": 17.04,
+      "am_rel": 1.21,
+      "pm_rel": 1.3
+    },
+    "Bang Rak": {
+      "cameras": 4,
+      "mean_count": 16.56,
+      "am_rel": 1.06,
+      "pm_rel": 1.3
+    },
+    "Khlong San": {
+      "cameras": 4,
+      "mean_count": 15.52,
+      "am_rel": 1.19,
+      "pm_rel": 1.13
+    },
+    "Pom Prap Sattru Phai": {
+      "cameras": 6,
+      "mean_count": 13.02,
+      "am_rel": 1.11,
+      "pm_rel": 1.28
+    },
+    "Yan Nawa": {
+      "cameras": 4,
+      "mean_count": 12.75,
+      "am_rel": 1.23,
+      "pm_rel": 1.56
+    },
+    "Phaya Thai": {
+      "cameras": 5,
+      "mean_count": 12.48,
+      "am_rel": 1.25,
+      "pm_rel": 1.44
+    },
+    "Din Daeng": {
+      "cameras": 7,
+      "mean_count": 12.15,
+      "am_rel": 1.16,
+      "pm_rel": 1.29
+    },
+    "Chatuchak": {
+      "cameras": 16,
+      "mean_count": 11.8,
+      "am_rel": 1.28,
+      "pm_rel": 1.35
+    },
+    "Pathum Wan": {
+      "cameras": 4,
+      "mean_count": 11.28,
+      "am_rel": 1.15,
+      "pm_rel": 1.28
+    },
+    "Dusit": {
+      "cameras": 13,
+      "mean_count": 8.25,
+      "am_rel": 1.37,
+      "pm_rel": 1.49
+    },
+    "Phra Nakhon": {
+      "cameras": 10,
+      "mean_count": 6.76,
+      "am_rel": 1.18,
+      "pm_rel": 1.14
+    }
+  },
+  "direction_pairs": 12,
+  "pairs_with_opposite_asymmetry": 1,
+  "all_cameras_am_heavy_share": 0.39,
+  "direction_pairs_table": [
+    {
+      "site_id": 16,
+      "location": "Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road",
+      "cam_a": 136,
+      "dir_a": "From Lat Phrao Intersection towards Ratchada-Lat Phrao Intersection",
+      "am_pm_a": 0.7,
+      "cam_b": 137,
+      "dir_b": "From Ratchada-Lat Phrao Intersection towards Lat Phrao Intersection",
+      "am_pm_b": 0.98,
+      "opposite_asymmetry": false,
+      "gap": 0.28
+    },
+    {
+      "site_id": 23,
+      "location": "Footbridge in front of Chatuchak Park on Phahon Yothin Road",
+      "cam_a": 176,
+      "dir_a": "From Lat Phrao Intersection towards Kamphaeng Phet Intersection",
+      "am_pm_a": 0.53,
+      "cam_b": 177,
+      "dir_b": "From Kamphaeng Phet Intersection towards Lat Phrao Intersection",
+      "am_pm_b": 0.81,
+      "opposite_asymmetry": false,
+      "gap": 0.28
+    },
+    {
+      "site_id": 34,
+      "location": "Footbridge near The Criminal Court on Ratchadaphisek Road",
+      "cam_a": 224,
+      "dir_a": "From Ratchayothin Intersection towards Ratchada-Lat Phrao Intersection",
+      "am_pm_a": 1.03,
+      "cam_b": 225,
+      "dir_b": "From Ratchada-Lat Phrao Intersection towards Ratchayothin Intersection",
+      "am_pm_b": 1.31,
+      "opposite_asymmetry": false,
+      "gap": 0.28
+    },
+    {
+      "site_id": 62,
+      "location": "Silom-Naradhiwas Intersection",
+      "cam_a": 603,
+      "dir_a": "From Surasak Intersection",
+      "am_pm_a": 0.77,
+      "cam_b": 604,
+      "dir_b": "Towards Sala Daeng Intersection",
+      "am_pm_b": 0.94,
+      "opposite_asymmetry": false,
+      "gap": 0.17
+    },
+    {
+      "site_id": 46,
+      "location": "Thewet Intersection",
+      "cam_a": 370,
+      "dir_a": "Towards Pracha Kasem Intersection",
+      "am_pm_a": 1.12,
+      "cam_b": 371,
+      "dir_b": "Towards Makkhawan Intersection",
+      "am_pm_b": 1.28,
+      "opposite_asymmetry": false,
+      "gap": 0.16
+    },
+    {
+      "site_id": 14,
+      "location": "Footbridge near Soi Ratchadaphisek 30 on Ratchadaphisek Road",
+      "cam_a": 126,
+      "dir_a": "From Ratchayothin Intersection towards Ratchada-Lat Phrao Intersection",
+      "am_pm_a": 1.35,
+      "cam_b": 127,
+      "dir_b": "From Ratchada-Lat Phrao Intersection towards Ratchayothin Intersection",
+      "am_pm_b": 1.5,
+      "opposite_asymmetry": false,
+      "gap": 0.15
+    },
+    {
+      "site_id": 74,
+      "location": "Footbridge in front of Wat Suwan",
+      "cam_a": 1078,
+      "dir_a": "From Khlong San Intersection",
+      "am_pm_a": 0.79,
+      "cam_b": 1132,
+      "dir_b": "From Charoen Nakhon Tai Intersection",
+      "am_pm_b": 0.66,
+      "opposite_asymmetry": false,
+      "gap": 0.13
+    },
+    {
+      "site_id": 3,
+      "location": "Buk Khalo Intersection (Charoen Nakhon Road side)",
+      "cam_a": 26,
+      "dir_a": "From Charoen Nakhon Intersection",
+      "am_pm_a": 1.04,
+      "cam_b": 1195,
+      "dir_b": "From Charoen Nakhon Road",
+      "am_pm_b": 0.98,
+      "opposite_asymmetry": true,
+      "gap": 0.06
+    },
+    {
+      "site_id": 11,
+      "location": "near the police box on Thiam Ruam Mit Road",
+      "cam_a": 112,
+      "dir_a": "From Thiam Ruam Mit Road",
+      "am_pm_a": 0.87,
+      "cam_b": 1408,
+      "dir_b": "From Huai Khwang Intersection",
+      "am_pm_b": 0.83,
+      "opposite_asymmetry": false,
+      "gap": 0.04
+    },
+    {
+      "site_id": 7,
+      "location": "Near Thanachart Bank Public Company Limited,Branch Bang Khunphrom on Sam Sen Road",
+      "cam_a": 70,
+      "dir_a": "From Thewet Intersection",
+      "am_pm_a": 1.45,
+      "cam_b": 1361,
+      "dir_b": "From Bangkhunprom Intersection",
+      "am_pm_b": 1.42,
+      "opposite_asymmetry": false,
+      "gap": 0.03
+    },
+    {
+      "site_id": 24,
+      "location": "Footbridge in front of PHYATHAI HOSPITAL 2 on Phahon Yothin Road",
+      "cam_a": 178,
+      "dir_a": "From Saphan Khwai Intersection towards Victory Monument",
+      "am_pm_a": 1.24,
+      "cam_b": 179,
+      "dir_b": "From Victory Monument towards Saphan Khwai Intersection",
+      "am_pm_b": 1.22,
+      "opposite_asymmetry": false,
+      "gap": 0.02
+    },
+    {
+      "site_id": 37,
+      "location": "Opposite Chitralada Palace on Rama 5 Road",
+      "cam_a": 233,
+      "dir_a": "From Ratchawithi Intersection towards Wat Benchamabophit Intersection",
+      "am_pm_a": 1.16,
+      "cam_b": 1063,
+      "dir_b": "From Wat Benchamabophit",
+      "am_pm_b": 1.16,
+      "opposite_asymmetry": false,
+      "gap": 0.0
+    }
+  ]
+}

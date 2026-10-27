@@ -1,0 +1,66 @@
+{
+  "weekday_morning_peak": {
+    "time": "07:40",
+    "rel": 1.298
+  },
+  "weekday_evening_peak": {
+    "time": "17:20",
+    "rel": 1.446
+  },
+  "weekend_peak": {
+    "time": "12:50",
+    "rel": 1.121
+  },
+  "weekday_lowest": {
+    "time": "21:00",
+    "rel": 0.536
+  },
+  "camera_peak_hour_counts": {
+    "6": 2,
+    "7": 13,
+    "8": 20,
+    "9": 1,
+    "11": 5,
+    "12": 1,
+    "13": 2,
+    "14": 3,
+    "15": 7,
+    "16": 10,
+    "17": 31,
+    "18": 5
+  },
+  "camera_peak_in_evening_16_18h_share": 0.46,
+  "camera_peak_in_morning_7_9h_share": 0.34,
+  "median_am_peak_hour": 8.0,
+  "median_pm_peak_hour": 17.0,
+  "per_day_from_09h": {
+    "Tue 25": 1.047,
+    "Wed 26": 1.089,
+    "Thu 27": 1.058,
+    "Fri 28": 1.112,
+    "Sat 29": 0.907,
+    "Sun 30": 0.846,
+    "Mon 31": 1.006
+  },
+  "weekend_to_weekday_ratio_by_hour": {
+    "06": 0.526,
+    "07": 0.506,
+    "08": 0.653,
+    "09": 0.804,
+    "10": 0.915,
+    "11": 0.959,
+    "12": 0.986,
+    "13": 0.964,
+    "14": 0.951,
+    "15": 0.722,
+    "16": 0.755,
+    "17": 0.687,
+    "18": 0.629,
+    "19": 0.7,
+    "20": 0.887,
+    "21": 0.935
+  },
+  "weekend_to_weekday_ratio_06_09h": 0.564,
+  "weekend_to_weekday_ratio_11_14h": 0.97,
+  "weekend_to_weekday_ratio_whole_day": 0.781
+}
