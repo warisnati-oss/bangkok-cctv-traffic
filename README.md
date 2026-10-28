@@ -13,10 +13,10 @@ nobody reports.
 
 | Component | What we did | Documentation |
 |---|---|---|
-| Data engineering | Index and validate every frame, flag blank / test-pattern / glitched images, put frames on a 10-minute grid, fix camera names and locations, add image features and weather | [DATA_CLEANING.md](document/pipeline_info/DATA_CLEANING.md) |
+| Data engineering | Index and validate every frame, flag blank / test-pattern / glitched images, put frames on a 10-minute grid, fix camera names and locations, add image features and weather; one-command pipeline ending in 40 automatic data quality checks | [DATA_CLEANING.md](document/pipeline_info/DATA_CLEANING.md) |
 | Web scraping (5 sources) | OpenStreetMap districts and places (Overpass API), Open-Meteo hourly weather, Thai public holidays (Google Calendar ICS), Traffy Fondue citizen reports | [WEB_SCRAPING.md](document/pipeline_info/WEB_SCRAPING.md) |
-| New model | Teacher-student training: two large pretrained detectors (YOLO26-x + RF-DETR-L) label ~6,000 frames automatically; we train RF-DETR-Small on those labels and count all 60,467 usable frames | [VEHICLE_COUNTING.md](document/pipeline_info/VEHICLE_COUNTING.md), [EXPERIMENT_LOG.md](data/vehicle_counting/EXPERIMENT_LOG.md) |
-| Data science | Daily patterns, places, clustering of cameras, rain effect, vehicle mix, context, forecasting test, unusual congestion checked against citizen reports (analyses A-H) | [ANALYSIS.md](document/pipeline_info/ANALYSIS.md) |
+| New model | Teacher-student training: two large pretrained detectors (YOLO26-x + RF-DETR-L) label ~6,000 frames automatically; we train RF-DETR-Small on those labels and count all 60,467 usable frames; counts checked against an independent detector, by eye and for threshold sensitivity | [VEHICLE_COUNTING.md](document/pipeline_info/VEHICLE_COUNTING.md), [EXPERIMENT_LOG.md](data/vehicle_counting/EXPERIMENT_LOG.md) |
+| Data science | Daily patterns, places, clustering of cameras, rain effect, vehicle mix, surroundings, unusual congestion checked against citizen reports (analyses A-F and H) | [ANALYSIS.md](document/pipeline_info/ANALYSIS.md) |
 | BI dashboard | Streamlit app in Thai and English: overview, traffic map, camera explorer, weather, unusual congestion, method | [DASHBOARD.md](document/pipeline_info/DASHBOARD.md) |
 | Insights | The main findings in plain language | [INSIGHTS.md](document/INSIGHTS.md) |
 
@@ -26,9 +26,10 @@ nobody reports.
 run_pipeline.py          one command for the whole pipeline (see below)
 src/
   step1-step8_*.py       data cleaning and preparation
+  check_data_quality.py  data quality checks (last pipeline stage)
   scrape/                web scraping
-  vehicle_counting/      model experiments vc_e01-vc_e06 (teacher, pseudo labels, student training, counting)
-  analysis/              analyses A-H
+  vehicle_counting/      model experiments vc_e01-vc_e07 (teacher, pseudo labels, student training, counting, count checks)
+  analysis/              analyses A-F and H
   dashboard/             packs the data the dashboard reads
 dashboard/
   app.py                 the Streamlit app
@@ -37,7 +38,8 @@ data/
   manual/                hand-checked camera name fixes and full Thai camera names
   external/              scraped data
   processed/             cleaned tables; slot_analysis.parquet is the analysis table (63,000 camera x 10-min slots)
-  analysis/              results of analyses A-H
+  analysis/              results of analyses A-F and H
+  quality_report/        result of the data quality checks
   vehicle_counting/      experiment log, evaluation results, vehicle counts and boxes per frame
 document/                project notes and the documentation of every phase
 dataset/                 (not in git) the course images, see below
@@ -65,7 +67,7 @@ The raw images (1.6 GB) are not in git. Download the course dataset
 ## Run
 
 ```bash
-.venv/bin/python run_pipeline.py              # cleaning -> features -> analyses -> dashboard data (~5 min)
+.venv/bin/python run_pipeline.py              # cleaning -> features -> analyses -> dashboard data -> quality checks (~5 min)
 .venv/bin/python run_pipeline.py --list       # the stages
 .venv/bin/python run_pipeline.py --from an_A  # resume from a stage
 .venv/bin/python run_pipeline.py --scrape     # also re-download the web data
@@ -74,7 +76,8 @@ The raw images (1.6 GB) are not in git. Download the course dataset
 
 By default the scraped data in `data/external/` and the saved vehicle counts are reused, so a run gives exactly the
 numbers in the documents and the dashboard. Web sources change over time, so `--scrape` can shift results slightly.
-Model training (vc_e01-vc_e05) is not part of the pipeline run; the commands are in VEHICLE_COUNTING.md.
+Model training (vc_e01-vc_e05) and the count checks (vc_e07) are not part of the pipeline run; the commands are in
+VEHICLE_COUNTING.md. The run stops if a data quality check fails; the report is in `data/quality_report/`.
 
 Dashboard on your machine:
 

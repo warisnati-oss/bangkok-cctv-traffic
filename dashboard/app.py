@@ -199,11 +199,13 @@ def page_overview():
 
     st.subheader(t("ควรเดินทางเมื่อไหร่ เลี่ยงที่ไหน", "When to travel, where to avoid"))
     cards = [
-        (t("🌆 เย็นวันธรรมดา: ออก 19:00 รถน้อยลงเกือบครึ่ง", "🌆 Weekday evening: leave at 19:00, almost half the traffic"),
+        (t("🌆 เย็นวันธรรมดา: ออก 19:00 รถน้อยลงอย่างน้อยหนึ่งในสาม", "🌆 Weekday evening: leave at 19:00, at least a third less traffic"),
          t(f"รถเยอะที่สุดของสัปดาห์คือ **{pm_peak}** · หลัง 18:30 รถลดลงเร็วมาก: 18:30 น้อยกว่าพีค **{less(wd['18:30'], wd[pm_peak])}**, "
-           f"19:00 น้อยกว่า **{less(wd['19:00'], wd[pm_peak])}**",
+           f"19:00 น้อยกว่า **{less(wd['19:00'], wd[pm_peak])}** · ตอนมืดโมเดลมองเห็นรถได้ไม่ครบเท่ากลางวัน "
+           f"ตัวเลขจริงตอน 19:00 จึงน่าจะลดลงราวหนึ่งในสาม",
            f"The busiest time of the week is **{pm_peak}** · after 18:30 traffic falls fast: 18:30 is **{less(wd['18:30'], wd[pm_peak])}** "
-           f"below the peak, 19:00 **{less(wd['19:00'], wd[pm_peak])}** below")),
+           f"below the peak, 19:00 **{less(wd['19:00'], wd[pm_peak])}** below · the model misses more vehicles after dark, "
+           f"so the real drop at 19:00 is closer to a third")),
         (t("🌅 เช้าวันธรรมดา: ออกก่อน 07:00", "🌅 Weekday morning: leave before 07:00"),
          t(f"06:30 รถน้อยกว่าพีคเช้า ({am_peak}) **{less(wd['06:30'], wd[am_peak])}** · ถ้าไม่ทัน "
            f"หลัง 09:00 ก็เบาลง **{less(wd['09:00'], wd[am_peak])}**",

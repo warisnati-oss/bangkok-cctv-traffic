@@ -30,6 +30,8 @@ All scripts are in `src/`. Every output is saved as both Parquet (for code and t
 | `glitch` | 36 | 0.06% | corrupted frame, mostly flat gray |
 | `test_pattern` | 32 | 0.05% | color-bar "no signal" screen |
 
+After every run, `check_data_quality.py` re-tests 40 rules on all tables, from the image index to the dashboard data, and stops the pipeline if one fails (see [Automatic data quality checks](#automatic-data-quality-checks)).
+
 ---
 
 ## Step 1: Build the image index
@@ -223,21 +225,44 @@ Slots without a usable image (`missing`, `blank`, `glitch`, `test_pattern`) keep
 
 ---
 
+## Automatic data quality checks
+**Script:** `check_data_quality.py` → `data/quality_report/quality_report.{md,csv}` (the last stage of `run_pipeline.py`)
+
+**Problem:**
+- Each step above checks its own output once, when it is written.
+- When an earlier step or a scraped source changes and the pipeline is rerun, a later table can break quietly: rows lost in a join, a camera without weather, a dashboard file that is gone.
+
+**Method:**
+- After every run, 40 rules are tested on every table, from the raw image index to the dashboard data.
+- Each result goes into a report. If any rule fails, the script exits with an error, so `run_pipeline.py` stops before anyone uses broken data.
+
+| area | what is checked (examples) |
+|---|---|
+| images | every image indexed once (61,319 = `image_count` in `cctv_info.csv`); only known statuses; timestamps inside the week |
+| slot grid | exactly 100 × 630 = 63,000 slots, one per camera and slot; on the 10-minute grid from 06:10 to 21:00; no image more than 5 minutes from its slot; ≥ 95% usable |
+| cameras | the same 100 cameras as `cctv_info.csv`, all inside Bangkok, each with a district and a full Thai name; road missing only for intersections |
+| scraped data | 50 districts; places inside Bangkok; weather for all 168 hours at every camera, with plausible values; Traffy tickets unique and inside the week; reports outside Bangkok never matched to a camera; **no public holiday in 25-31 Aug** (from the scraped holiday calendar, so the weekday/weekend comparisons hold) |
+| analysis table | 63,000 rows (nothing lost in joins); status unchanged from the grid; counts on every usable slot and on no other; counts whole and ≥ 0; total = sum of classes; counts equal the model output; weather and camera attributes on every slot; no camera with > 30% empty frames |
+| analyses | every analysis wrote its `findings.json` |
+| dashboard | `slots.parquet` equals the analysis table; traffic level 0-3 exactly where a smoothed count exists; 100 cameras with Thai names; every sample frame file exists; data < 200 MB |
+
+**What the checks found on the first run:**
+- The first run flagged 4 rules. Three were wrong rules:
+  - Road is empty for 43 cameras on purpose (intersections sit on several roads, step 5.3).
+  - The analysis-table rule repeated that road check.
+  - The sample-frame rule read the wrong column.
+- The fourth was a real data issue: **one Traffy report lies outside Bangkok** (Pathum Thani). It is more than 500 m from every camera, so no analysis uses it, and the rule now confirms that.
+
+**Result:** 40 of 40 checks pass. The report is in `data/quality_report/quality_report.md`.
+
+---
+
 ## How to run
-From the `ai-project` folder:
+Everything above runs in order with one command from `dsde_project/` (about 5 minutes; see the README):
 ```bash
-P=myenv-macos/bin/python
-$P dsde_project/src/scrape/scrape_districts.py      # external data, only needed once
-$P dsde_project/src/scrape/scrape_poi.py            # external data, only needed once
-$P dsde_project/src/step1_build_index.py
-$P dsde_project/src/step2_flag_invalid.py
-$P dsde_project/src/step3_time_slot.py
-$P dsde_project/src/step4_build_grid.py
-$P dsde_project/src/step5_clean_cameras.py
-$P dsde_project/src/step6_basic_features.py
-$P dsde_project/src/scrape/scrape_weather.py        # only needed once (external data; needs step 5)
-$P dsde_project/src/step7_join_weather.py
-dsde_project/.venv-rfdetr/bin/python dsde_project/src/vehicle_counting/vc_e06_count_all.py   # ~35 min, see VEHICLE_COUNTING.md
-$P dsde_project/src/step8_join_counts.py
+python run_pipeline.py              # steps 1-8, analyses, dashboard data, quality checks
+python run_pipeline.py --list       # the stages
+python run_pipeline.py --scrape     # also re-download the external data
+python run_pipeline.py --count      # also re-count vehicles (RF-DETR environment, ~35 min)
 ```
-The full run takes under a minute (plus up to ~1 minute for the scraper if the Overpass server is busy). Packages added to `myenv-macos` for this pipeline: `pyarrow` (Parquet) and `shapely` (district polygons).
+Without `--scrape` and `--count` the saved external data and vehicle counts are reused, so a run reproduces the documented numbers exactly. Each step can also be run on its own (`python src/step5_clean_cameras.py` etc.); every script reads the previous step's output from `data/processed/`.

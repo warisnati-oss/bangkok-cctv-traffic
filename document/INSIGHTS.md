@@ -12,7 +12,7 @@ its own average, and every camera counts equally in city-wide figures.
 
 | | Finding | What it means |
 |---|---|---|
-| Weekday evening | The busiest time of the whole week is **17:00-17:30**. After 18:30 traffic falls fast: **32% lower at 18:30, 45% lower at 19:00** | Leaving at 19:00 instead of 17:00 means almost half the vehicles on the road |
+| Weekday evening | The busiest time of the whole week is **17:00-17:30**. After 18:30 traffic falls fast: **32% lower at 18:30, 45% lower at 19:00** | Leaving at 19:00 instead of 17:00 means at least a third fewer vehicles on the road (the model misses more after dark, see Limits) |
 | Weekday morning | The morning peak (07:30) is smaller than the evening one. **06:30 has 23% fewer vehicles**, after 09:00 12% fewer | Leave before 07:00 |
 | Weekends | Busiest at **11:00-14:30, not in the evening**. 07:00 has 51% fewer vehicles than the weekend peak, and the weekend peak is 21% below the weekday peak | Go out early; midday is the weekend's rush hour |
 | Night | After 19:00 roads are light almost everywhere, every day | |
@@ -57,12 +57,6 @@ one particular day.
 - **But 96 of 103 episodes were never reported.** Automatic detection from existing cameras could flag incidents for
   the city long before, or without, a citizen report.
 
-## 6. Traffic follows its routine
-
-Using the earlier days' pattern at the same camera and time predicts a new day almost as well as anything else we
-tried: gradient boosting and blended models were less than 1% better one to three hours ahead. With one week of data,
-the daily routine is the best guide; this is why the travel advice in section 1 is reliable for a typical weekday.
-
 ## Who can use this
 
 - **Commuters:** shift evening trips to after 18:30-19:00 and morning trips to before 07:00; on weekends avoid midday.
@@ -74,6 +68,10 @@ the daily routine is the best guide; this is why the travel advice in section 1 
 
 - One week in August (rainy season), with one weekend and no public holidays; results describe this week.
 - One frame every 10 minutes: counts show crowding, not speed or flow.
-- Counts come from our model trained on automatic labels (no hand labels): about ±1.9 vehicles per frame, totals
-  within -2.4%. Motorcycles at night and buses/trucks are the least reliable.
+- Counts come from our model trained on automatic labels (no hand labels). Checked by eye, it almost never counts
+  something that is not a vehicle but misses about 1 vehicle in 5 (parked, distant, night-time motorcycles).
+  Comparisons of each camera with itself are not affected, and the findings stay the same when the model's
+  threshold is changed. The exception is day against night: the model misses more at night, so the drop after
+  dark is somewhat overstated (19:00 is roughly 35%, not 45%, below the evening peak). Buses and trucks are the
+  least reliable classes.
 - Weather is a model estimate on an ~8 km grid; Traffy reports are few and often filed late.

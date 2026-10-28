@@ -111,8 +111,6 @@ def main():
         "D_findings.json": ANALYSIS / "an_D_rain" / "findings.json",
         "share_by_hour.csv": ANALYSIS / "an_E_mix" / "share_by_hour.csv",
         "correlations.csv": ANALYSIS / "an_F_context" / "correlations.csv",
-        "forecast_mae.csv": ANALYSIS / "an_G_forecast" / "mae_by_model.csv",
-        "G_findings.json": ANALYSIS / "an_G_forecast" / "findings.json",
         "episodes.csv": ANALYSIS / "an_H_anomaly" / "episodes.csv",
         "H_findings.json": ANALYSIS / "an_H_anomaly" / "findings.json",
         "student_comparison.csv": VC / "vc_e05_full_training" / "results" / "summary.csv",

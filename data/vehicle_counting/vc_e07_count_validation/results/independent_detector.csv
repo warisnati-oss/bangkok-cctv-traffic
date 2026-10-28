@@ -1,0 +1,9 @@
+subset,frames,run,boxes,share_confirmed_by_gdino,share_of_gdino_found,count_corr_with_gdino,count_mae_vs_gdino
+all 200 frames,200,student (RF-DETR-S),2120,0.524,0.912,0.832,4.71
+all 200 frames,200,teacher (ens_v1),2203,0.496,0.897,0.811,5.06
+all 200 frames,200,RF-DETR-L alone,1280,0.734,0.772,0.872,1.71
+all 200 frames,200,YOLO26-x 1280 alone,1702,0.542,0.758,0.844,3.18
+test cameras only,40,student (RF-DETR-S),454,0.515,0.89,0.735,5.03
+test cameras only,40,teacher (ens_v1),468,0.5,0.89,0.746,5.22
+test cameras only,40,RF-DETR-L alone,286,0.738,0.802,0.885,1.82
+test cameras only,40,YOLO26-x 1280 alone,367,0.548,0.764,0.788,3.3

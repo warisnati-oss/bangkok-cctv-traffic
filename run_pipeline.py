@@ -1,6 +1,6 @@
 """Run the whole project end to end, in order, with one command.
 
-    python run_pipeline.py                 # cleaning -> features -> analyses -> dashboard data
+    python run_pipeline.py                 # cleaning -> features -> analyses -> dashboard data -> quality checks
     python run_pipeline.py --scrape        # also re-download the web data (OSM, Open-Meteo, holidays, Traffy)
     python run_pipeline.py --count         # also re-count vehicles in every frame (RF-DETR-Small, hours on a GPU/MPS)
     python run_pipeline.py --from step5    # start at a stage (names from --list)
@@ -22,6 +22,7 @@ Stages, inputs and outputs:
     step8         join counts -> data/processed/slot_analysis.parquet (the analysis table)
     an_A-an_H     analyses -> data/analysis/
     dashboard     pack dashboard/data/ for the Streamlit app
+    checks        data quality checks on every table -> data/quality_report/ (the run fails if one fails)
 """
 import argparse
 import subprocess
@@ -55,9 +56,9 @@ STAGES = [
     ("an_D", "analysis/an_D_rain.py", "analysis"),
     ("an_E", "analysis/an_E_mix.py", "analysis"),
     ("an_F", "analysis/an_F_context.py", "analysis"),
-    ("an_G", "analysis/an_G_forecast.py", "analysis"),
     ("an_H", "analysis/an_H_anomaly.py", "analysis"),
     ("dashboard", "dashboard/build_dashboard_data.py", "dashboard"),
+    ("checks", "check_data_quality.py", "checks"),
 ]
 
 
@@ -86,7 +87,7 @@ def main():
         plan = STAGES[names.index(args.start):] if args.start else STAGES
         plan = [s for s in plan if (s[2] != "scrape" or args.scrape) and (s[2] != "count" or args.count)]
 
-    needs_images = {"step1", "step2", "step6", "vc_e06", "an_H", "dashboard"}
+    needs_images = {"step1", "step2", "step6", "vc_e06", "an_H", "dashboard", "checks"}
     if any(s[0] in needs_images for s in plan) and not (PROJECT / "dataset" / "cctv_dataset").exists():
         sys.exit("dataset/cctv_dataset/ not found: download the course images first (see README.md)")
     if any(s[0] == "vc_e06" for s in plan) and not RFDETR_PYTHON.exists():

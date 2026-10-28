@@ -11,6 +11,10 @@ This document explains how we turned 60,467 CCTV images into vehicle counts: whi
   3. The student counts all frames in ~33 minutes.
 - **Why this approach:** the course requires training our own model (the midterm model may not be reused), we had no time to label images by hand, and the teacher is ~10x slower than the student.
 - **Result on 20 cameras never used in training:** the student matches the teacher's counts within **1.9 vehicles per frame** on average (frames hold 12.7 vehicles on average), with an overall bias of **-2.4%**. Fine-tuning cut the error from 3.1 to 1.9 vehicles per frame and the undercount from 13.8% to 2.4%, compared with the same kind of model without training.
+- **Checked beyond the teacher (vc_e07):**
+  - An independent detector that is not part of the teacher (Grounding DINO) agrees with the student as well as with the teacher.
+  - Checked by eye on 24 test frames, the student almost never boxes something that is not a vehicle (precision 0.99), but it **misses about 1 vehicle in 5**. Most of the misses are parked, distant or night-time vehicles, more at night (~25%) than by day (~11-16%).
+  - The dashboard's headline findings stay the same at count thresholds 0.30-0.50.
 - **Totals:** 751,953 vehicles counted, 12.4 per frame: cars 73.6%, motorcycles 16.5%, trucks 7.6%, buses 2.3%.
 
 ```
@@ -33,7 +37,7 @@ No hand labels exist, so no result here is a true accuracy. We used two kinds of
 1. **Numbers computed by code:** how often models agree (boxes overlapping by IoU ≥ 0.5), how many of the vehicles that most models agree on each model finds ("consensus recall"), and, for students, how closely they reproduce the teacher on cameras they never saw.
 2. **Visual review of samples:** image sheets of the boxes in question (usually the boxes only one model found), cropped and enlarged, judged one by one as *vehicle / not a vehicle / unclear*. The review was done by the AI assistant (Claude) that wrote the code, by looking at the images. It is approximate: tiny or blurred vehicles were often marked "unclear".
 
-All student scores measure **agreement with the teacher**, not with reality. A student cannot fix errors the teacher makes consistently.
+All student scores in vc_e04/vc_e05 measure **agreement with the teacher**, not with reality. A student cannot fix errors the teacher makes consistently. vc_e07 adds evidence that does not depend on the teacher alone.
 
 ---
 
@@ -210,12 +214,91 @@ The student counted all **60,467** usable frames in ~33 minutes (0.033 s per fra
 
 ---
 
+## vc_e07: How far can the counts be trusted?
+
+The scores above compare the student with the teacher it was trained to copy. A grader can fairly ask: is the teacher right? vc_e07 adds three checks that do not depend on the teacher alone. All of them reuse saved outputs, run on the CPU in seconds and need no hand labels. Script: `vc_e07_count_validation.py`.
+
+### 1. An independent detector
+
+Grounding DINO (from vc_e01) is a different kind of model: open-vocabulary, with a different architecture and training data, and **not part of the teacher**. On the 200 benchmark frames we compared each model's boxes with Grounding DINO's (IoU ≥ 0.5).
+
+| model | boxes | share of Grounding DINO's boxes it also finds | count correlation per frame |
+|---|---|---|---|
+| **student (RF-DETR-S)** | 2,120 | **0.91** | **0.83** |
+| teacher (ens_v1) | 2,203 | 0.90 | 0.81 |
+| RF-DETR-L alone | 1,280 | 0.77 | 0.87 |
+| YOLO26-x 1280 alone | 1,702 | 0.76 | 0.84 |
+
+*Grounding DINO itself misses dense distant traffic (vc_e01), so its boxes are a floor, not the truth: about half of the student's boxes are vehicles it did not find. On the 40 frames from test cameras only, the picture is the same (0.89 for both student and teacher).*
+
+**Reading:** judged by a model that had no part in training, the student is as good as the teacher, and finds more of the independent model's vehicles than either single teacher model.
+
+### 2. Visual audit (counts checked by eye)
+
+**Frames:** 24 frames from the 20 test cameras (never used in training), 6 each of day, rainy day, dusk and night, chosen at random.
+
+**Method:**
+- Each frame was shown enlarged, raw next to the student's boxes.
+- Each frame was judged for **false boxes** (not a vehicle, or one vehicle boxed twice) and **missed vehicles** (visible but not boxed, including parked ones).
+- Like the earlier reviews, the judging was done by the AI assistant (Claude) by looking at the images.
+- Judgements and notes per frame are in `results/visual_audit.csv`.
+
+| condition | frames | student boxes | false boxes | missed | precision | recall | count bias |
+|---|---|---|---|---|---|---|---|
+| day | 6 | 89 | 1 | 12 | 0.99 | 0.88 | -11% |
+| rainy day | 6 | 88 | 1 | 18 | 0.99 | 0.83 | -16% |
+| dusk | 6 | 43 | 1 | 15 | 0.98 | 0.74 | -25% |
+| night | 6 | 77 | 1 | 27 | 0.99 | 0.74 | -25% |
+| **all** | **24** | **297** | **4** | **72** | **0.99** | **0.80** | **-19%** |
+
+![Visual audit sheet](images/vehicle_counting/vc_e07_audit_night.png)
+*Two night frames from the audit (raw left, student's boxes right): cars are found, but riders in the headlight glare are missed (top), and parked motorcycles along the kerb are only partly counted (bottom).*
+
+**What it shows:**
+- **False boxes are rare:** 4 in 297, for example an advertising kiosk boxed as a bus and two cars covered by one truck box.
+- **The model undercounts by about 1 in 5:**
+  - **Parked vehicles:** rows of parked motorcycles and cars. The model counts some of them, and a parked vehicle is not traffic anyway.
+  - **Distant vehicles:** small vehicles at the far end of queues.
+  - **Night-time motorcycles:** riders in headlight glare or rain.
+- **The undercount is larger at dusk and night** (~25%) than by day (~11-16%). Analyses compare each camera with itself, so a constant undercount cancels out, but this day-night difference does not.
+  - It makes the fall in traffic after dark look somewhat bigger than it is.
+  - Corrected with these rates, 19:00 would be roughly **35% rather than 45%** below the weekday evening peak.
+  - With 6 frames per condition, these rates are rough.
+- **Limits of the audit:** it covers 24 frames, and the judge is an AI looking at small, blurred images, so tiny vehicles are uncertain (32 vehicles marked "unclear" across the frames).
+
+### 3. Do the findings depend on the count threshold?
+
+Every frame was recounted at score thresholds 0.30, 0.40 (used) and 0.50 from the stored boxes (score ≥ 0.20). The dashboard's headline numbers were recomputed with the same definitions.
+
+| headline | 0.30 | **0.40** | 0.50 |
+|---|---|---|---|
+| vehicles per frame | 15.3 | **12.4** | 10.7 |
+| weekday evening / morning / weekend peak | 17:00 / 07:30 / 12:30 | **17:00 / 07:30 / 12:30** | 17:00 / 07:30 / 12:30 |
+| 19:00 below the evening peak | 41% | **45%** | 47% |
+| 06:30 below the morning peak | 23% | **23%** | 23% |
+| weekend peak below the weekday peak | 23% | **21%** | 20% |
+| motorcycle share | 17.2% | **16.5%** | 15.8% |
+| top-3 evening-rush locations | 196, 141, 170 | **196, 170, 141** | 196, 170, 141 |
+| top-10 evening-rush locations shared with 0.40 | 9/10 | - | 10/10 |
+| correlation of the weekday curve with 0.40 | 0.999 | - | 1.000 |
+
+**Reading:**
+- Changing the threshold changes the **number** of vehicles (±20%) but not the **pattern**: peak times, the strongest-rush locations and the shape of the day stay the same.
+- The relative numbers move by only a few percentage points.
+- The conclusions rest on comparisons, not on the exact count level, so they do not depend on the model's exact settings.
+
+**Overall:**
+- Counts are best read as **"vehicles the model can see"**: a consistent undercount of about one in five, close to zero false alarms, and a pattern that is robust.
+- The one comparison it biases is **day against night**, which is stated in the limitations of the analysis and the insights.
+
+---
+
 ## Limitations
 
-1. **No true accuracy.** All scores measure agreement with the automatic teacher; consistent teacher errors are inherited.
-2. **Per-frame counts are noisy** (±1.9 vehicles on 12.7), but the overall bias is small (-2.4%), so **totals over hours, days or cameras are reliable**; single frames are not.
+1. **No hand-labelled accuracy.** Model scores measure agreement with the automatic teacher; consistent teacher errors are inherited. The visual audit in vc_e07 (24 frames) suggests the model misses about 1 vehicle in 5 (parked, distant, night-time motorcycles) and almost never boxes a non-vehicle.
+2. **Per-frame counts are noisy** (±1.9 vehicles on 12.7 against the teacher), but averages over hours, days or cameras are stable and their **pattern** does not change with the count threshold (vc_e07); single frames are not reliable.
 3. **Rare classes are weakest:** bus and truck are confused with cars and vans (AP50 ~0.69-0.71); some white vans are labelled bus.
-4. **Night and rain:** motorcycle riders in dark, rainy scenes are sometimes missed by the teacher, so also by the student. Dusk has the highest count error (2.3 vehicles per frame).
+4. **Night and rain:** motorcycle riders in dark, rainy scenes are sometimes missed by the teacher, so also by the student. Dusk has the highest count error against the teacher (2.3 vehicles per frame), and by eye the undercount at dusk and night (~25%) is about twice the daytime one (~11-16%), so day-night comparisons overstate the drop after dark.
 5. **~50 corrupted frames** (< 0.1%) not caught by cleaning step 2 are counted as nearly empty (estimated from the sudden-drop check).
 6. **Only 4 classes:** Thai-specific vehicles (tuk-tuks, songthaews, pickups) are counted as car, truck or bus.
 7. **A count is a snapshot** (vehicles visible at one moment every 10 minutes), a measure of how crowded the road is, not of traffic flow (vehicles per hour). Each camera sees a different stretch of road, so compare each camera with itself rather than raw counts between cameras.
@@ -234,6 +317,7 @@ The student counted all **60,467** usable frames in ~33 minutes (0.033 s per fra
 | vc_e04 | `vc_e04_train_yolo.py`, `vc_e04_train_rfdetr.py`, `vc_e04_evaluate.py`, `vc_e04_run_trials.sh`, `vc_e04_run_rfdetr_trial.sh` | `vc_e04_student_training/` |
 | vc_e05 | `vc_e05_full_training.py` | `vc_e05_full_training/` (combined comparison table in `results/summary.csv`) |
 | vc_e06 | `vc_e06_count_all.py`, `vc_e06_sanity_checks.py` | `vc_e06_count_all/` |
+| vc_e07 | `vc_e07_count_validation.py` (CPU, seconds; the audit judgements are in `results/visual_audit.csv`) | `vc_e07_count_validation/` (`results/`, audit `sheets/`) |
 | step 8 | `src/step8_join_counts.py` | `data/processed/slot_analysis.{parquet,csv}` |
 
 Counting all frames and building the analysis table (from the `ai-project` folder):

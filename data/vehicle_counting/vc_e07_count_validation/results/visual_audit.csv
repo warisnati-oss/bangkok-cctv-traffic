@@ -1,0 +1,25 @@
+audit_id,camera_id,time_slot,bucket,total_vehicles,car,motorcycle,bus,truck,false_boxes,missed,unclear,note
+a00,630,2026-08-28 17:10:00,day_dry,24.0,18.0,5.0,0.0,1.0,1.0,3.0,2.0,dense queue: 1 box spans two cars; a few distant cars in the queue missed
+a01,68,2026-08-25 10:30:00,day_dry,32.0,16.0,12.0,0.0,4.0,0.0,4.0,3.0,distant motorcycles in the crowd missed; parked motorcycles counted
+a02,179,2026-08-30 09:40:00,day_dry,5.0,4.0,1.0,0.0,0.0,0.0,0.0,0.0,
+a03,170,2026-08-27 11:00:00,day_dry,2.0,1.0,1.0,0.0,0.0,0.0,1.0,1.0,fog: second faint motorcycle missed
+a04,1408,2026-08-26 06:30:00,day_dry,16.0,15.0,0.0,0.0,1.0,0.0,3.0,2.0,parked cars on the right are counted; far end of the car park missed
+a05,576,2026-08-26 11:40:00,day_dry,10.0,9.0,1.0,0.0,0.0,0.0,1.0,0.0,parked tuk-tuks counted; one at the bottom edge missed
+a06,1076,2026-08-29 12:30:00,day_rain,5.0,4.0,1.0,0.0,0.0,0.0,1.0,0.0,car behind trees on the side road missed
+a07,572,2026-08-31 12:30:00,day_rain,20.0,18.0,0.0,0.0,2.0,0.0,4.0,2.0,distant vehicles on the upper road missed
+a08,413,2026-08-29 13:40:00,day_rain,3.0,3.0,0.0,0.0,0.0,0.0,2.0,1.0,motorcycles by the pole missed
+a09,124,2026-08-29 13:10:00,day_rain,29.0,15.0,11.0,0.0,3.0,0.0,8.0,3.0,group of waiting motorcycles on the left and parked cars at the far kerb partly missed
+a10,1408,2026-08-29 13:00:00,day_rain,18.0,15.0,0.0,0.0,3.0,0.0,3.0,1.0,distant cars missed; parked cars counted
+a11,1076,2026-08-31 13:00:00,day_rain,13.0,12.0,1.0,0.0,0.0,1.0,0.0,0.0,one car boxed twice
+a12,576,2026-08-31 18:50:00,dusk,2.0,2.0,0.0,0.0,0.0,0.0,3.0,1.0,wet night: parked vehicles on the left missed
+a13,125,2026-08-31 18:50:00,dusk,12.0,11.0,0.0,0.0,1.0,0.0,4.0,2.0,"rainy night queue: taxi, van and two riders missed"
+a14,179,2026-08-26 18:50:00,dusk,4.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,
+a15,1078,2026-08-30 18:50:00,dusk,7.0,6.0,0.0,1.0,0.0,1.0,3.0,1.0,advertising kiosk boxed as a bus; motorcycles (moving and parked) missed
+a16,395,2026-08-25 18:40:00,dusk,14.0,11.0,3.0,0.0,0.0,0.0,3.0,1.0,motorcycles at the bottom edge and far cars missed
+a17,1078,2026-08-28 18:50:00,dusk,4.0,4.0,0.0,0.0,0.0,0.0,2.0,2.0,glare: vehicles beside the headlights missed
+a18,1132,2026-08-28 19:20:00,night,13.0,13.0,0.0,0.0,0.0,0.0,5.0,1.0,night: three motorcycle riders in the headlight glare missed
+a19,68,2026-08-25 19:40:00,night,18.0,10.0,7.0,0.0,1.0,0.0,6.0,2.0,row of parked motorcycles only partly counted; two distant riders missed
+a20,915,2026-08-31 19:00:00,night,12.0,11.0,0.0,0.0,1.0,0.0,5.0,2.0,rainy night: motorcycles missed
+a21,395,2026-08-29 20:20:00,night,4.0,1.0,2.0,0.0,1.0,0.0,4.0,2.0,distant cars missed; row of parked motorcycles in the plaza not counted
+a22,395,2026-08-25 19:40:00,night,13.0,9.0,4.0,0.0,0.0,0.0,5.0,2.0,parked motorcycles and distant cars missed
+a23,1132,2026-08-27 20:20:00,night,17.0,15.0,1.0,0.0,1.0,1.0,2.0,1.0,truck box overlapping two cars (double count); large dark vehicle at the bottom missed

@@ -1,12 +1,12 @@
 # Analysis: Bangkok Traffic Patterns (25-31 Aug 2026)
 
-This document reports the data-science analyses (A-H) on the final analysis table `data/processed/slot_analysis.parquet`: 63,000 camera × 10-minute slots, of which 60,467 have vehicle counts, joined with weather, time and camera surroundings.
+This document reports the data-science analyses (A-F and H) on the final analysis table `data/processed/slot_analysis.parquet`: 63,000 camera × 10-minute slots, of which 60,467 have vehicle counts, joined with weather, time and camera surroundings.
 
 ## How to read the numbers
 
 - **A count is a snapshot**: the vehicles visible on one frame every 10 minutes. It measures **how crowded** the camera's stretch of road is, not how many vehicles pass per hour (flow). If traffic slows down, more vehicles are on screen at once.
 - **Every camera sees a different stretch of road**, so raw counts are not comparable between cameras. Most analyses use the **relative traffic index**: a frame's count divided by that camera's average over the week (1.0 = the camera's normal level, 1.4 = 40% busier than normal). City-wide figures average the index over cameras, so every camera weighs the same.
-- Counts come from our trained model (`VEHICLE_COUNTING.md`); per-frame counts are noisy (±1.9 vehicles) but totals and averages are reliable (bias -2.4%). Motorcycles at night and buses/trucks are the least reliable.
+- Counts come from our trained model (`VEHICLE_COUNTING.md`); per-frame counts are noisy (±1.9 vehicles against the teacher), but averages over many frames are stable. Checked by eye on 24 test frames (vc_e07), the model almost never boxes a non-vehicle but **misses about 1 vehicle in 5** (mostly parked, distant or night-time motorcycles), more at night (~25%) than by day (~11-16%). Because every analysis compares a camera with itself, a constant undercount cancels out; the day-night difference does not, so drops from evening to night are somewhat overstated. The headline findings stay the same when the count threshold is changed (vc_e07).
 - **One week of data:** only one weekend and seven days of weather. Results describe this week; they are evidence, not proof of general rules.
 
 ## Key findings
@@ -18,8 +18,7 @@ This document reports the data-science analyses (A-H) on the final analysis tabl
 5. **No clear effect of rain on how crowded roads look:** light rain -1.7%, moderate 0%, heavy +5% (95% CI -0.7 to +12%), with the same camera, hour and day type compared. The heavy-rain estimate flips sign when a weekend day is left out. In light/moderate rain the motorcycle share falls by ~0.7 percentage points.
 6. **Vehicle mix:** cars 74%, motorcycles 16%, trucks 8%, buses 2%. Motorcycles peak in the morning rush (23% at 08:00); trucks peak at midday (11% at 10:00) and dip in the rush hours (5-6%). Motorcycle share ranges from **~0% at three cameras (including an elevated road)** to **54% at the Ratchada-Sutthisan intersection**.
 7. **Surroundings matter moderately:** more malls nearby → weaker morning rush (Spearman -0.35) and busier nights; more markets → more motorcycles (+0.30); farther from rail → stronger morning rush, quieter nights and weekends (±0.23). Associations, not causes.
-8. **Traffic is dominated by its daily routine:** no forecasting model beat "the camera's usual level at this time" by more than ~0.5% one or three hours ahead. A deviation from normal fades within about an hour (its weight in the forecast drops from 0.17 at 10 minutes to 0.02 at 3 hours).
-9. **Unusual congestion detected from the cameras matches citizen reports:** during automatically detected "unusually busy" periods (103 episodes at 48 cameras), a Traffy traffic-jam or flooding report within 500 m and ±1 hour is **3.2× more likely** than at normal times (5.9% vs 1.9% of slots, p = 0.008). Most anomalies (96 of 103) had no report, so the cameras see far more congestion than citizens report.
+8. **Unusual congestion detected from the cameras matches citizen reports:** during automatically detected "unusually busy" periods (103 episodes at 48 cameras), a Traffy traffic-jam or flooding report within 500 m and ±1 hour is **3.2× more likely** than at normal times (5.9% vs 1.9% of slots, p = 0.008). Most anomalies (96 of 103) had no report, so the cameras see far more congestion than citizens report.
 
 ---
 
@@ -156,37 +155,6 @@ This document reports the data-science analyses (A-H) on the final analysis tabl
 
 ---
 
-## G. Can traffic be forecast a little ahead?
-`src/analysis/an_G_forecast.py` → `data/analysis/an_G_forecast/`
-
-**Task:** predict the number of vehicles in a camera's frame **10 minutes, 1 hour and 3 hours ahead**, using only what is known when the forecast is made: recent counts at the camera, the camera's usual level for the target time (from training days only), the same slot yesterday, time of day, weekend flag and rain at the target hour.
-
-**Honest test on unseen later days:** fold 1 trains on Tue 25-Sat 29 and tests on Sun 30; fold 2 trains on Tue 25-Sun 30 and tests on Mon 31. Error = mean absolute error (MAE) in vehicles per frame. Per-frame counts themselves differ from the teacher by ~1.9 vehicles, so part of any error is measurement noise.
-
-**Models**, iterated three times and all reported:
-- **v1: gradient boosting** (`HistGradientBoostingRegressor`) on all features. Worse than the baselines. The day of week of each test day never occurs in its training days, and temperature effectively identifies the day, so the model memorises days.
-- **v2:** gradient boosting without day of week and temperature, predicting the deviation from the camera's usual level. Also worse: features describing day-specific deviations get **negative** permutation importance, meaning they help on training days but hurt on the new day.
-- **v3: blend:** usual level + α × (current count - usual level now), with α fitted on training days. The final design; we stopped here so as not to tune to the two test days.
-
-![Forecast error by horizon](images/analysis/G1_mae_by_horizon.png)
-
-| horizon | blend (v3) | gradient boosting (v2) | last count | same slot yesterday | camera's usual level | fitted α |
-|---|---|---|---|---|---|---|
-| 10 min | 4.34 | 4.61 | **4.23** | 5.19 | 4.46 | 0.17 |
-| 1 hour | **4.48** | 4.80 | 4.91 | 5.20 | 4.50 | 0.07 |
-| 3 hours | **4.47** | 4.73 | 5.90 | 5.03 | **4.47** | 0.02 |
-
-*MAE in vehicles per frame, mean of the two folds. Mean count is 12.5 per frame. For hourly averages instead of single frames, the usual-level error is 2.5 vehicles.*
-
-- **Traffic at these cameras is dominated by its daily routine.** One to three hours ahead, nothing beats the camera's usual level for that time of day by more than ~0.5%. The fitted α shows why: how unusual traffic is right now carries some information 10 minutes ahead (0.17), little after an hour (0.07), almost none after 3 hours (0.02).
-- **10 minutes ahead, "the last count" is best,** mainly on the Sunday fold, where the weekend usual level is based on a single Saturday.
-- **What it means:** a simple forecast from the routine is the right choice here; more data (more weeks, especially weekends) would be needed for machine learning to add value.
-
-![Example 1-hour forecast](images/analysis/G3_example_camera.png)
-*Camera 123, Monday 31 Aug. Per-frame counts jump by ±5 vehicles between 10-minute snapshots; forecasts follow the camera's usual curve.*
-
----
-
 ## H. Unusual congestion, checked against citizen reports
 `src/analysis/an_H_anomaly.py` → `data/analysis/an_H_anomaly/`
 
@@ -223,16 +191,15 @@ This document reports the data-science analyses (A-H) on the final analysis tabl
 2. **Counts are snapshots** of crowding, not flow; slower traffic raises counts.
 3. **Directions are mixed**: cameras see both carriageways, so inbound/outbound cannot be separated.
 4. **Weather is a model estimate on an 8 km grid**; local storms are missed.
-5. **Count errors**: motorcycles at night may be undercounted; bus/truck are the least reliable classes; ~50 corrupted frames counted as nearly empty (`VEHICLE_COUNTING.md`).
+5. **Count errors**: the model misses about 1 vehicle in 5, more at night than by day, so the fall in traffic after dark is somewhat overstated (corrected for the audit's rates, 19:00 is roughly 35% rather than 45% below the evening peak; the audit has only 24 frames); bus/truck are the least reliable classes; ~50 corrupted frames counted as nearly empty (`VEHICLE_COUNTING.md`, vc_e06-vc_e07).
 6. **100 cameras** limit the camera-level analyses (C, F); several tests were run, so single correlations should be read with care.
-7. **Forecasting (G)** was tested on only two days, and the weekend baseline rests on a single other weekend day.
-8. **Traffy reports (H)** are sparse (568 traffic-jam/flooding reports in the week), keyword-categorised (~80% precision), and may be filed late; the anomaly check is supportive evidence, not a full validation.
+7. **Traffy reports (H)** are sparse (568 traffic-jam/flooding reports in the week), keyword-categorised (~80% precision), and may be filed late; the anomaly check is supportive evidence, not a full validation.
 
 ## How to rerun
 From `dsde_project/src/analysis/` (CPU only, each script runs in seconds to ~2 minutes; C must run before E):
 ```bash
 P=../../../myenv-macos/bin/python
 $P an_A_temporal.py; $P an_B_spatial.py; $P an_C_clusters.py; $P an_D_rain.py; $P an_E_mix.py; $P an_F_context.py
-$P an_G_forecast.py; $P an_H_anomaly.py
+$P an_H_anomaly.py
 ```
 Each writes charts (`.png`), tables (`.csv`) and `findings.json` to `data/analysis/<analysis>/`.

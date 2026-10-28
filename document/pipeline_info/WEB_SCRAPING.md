@@ -16,7 +16,7 @@ Each group must collect additional data via web scraping or APIs. This is a sepa
 | 1 | Bangkok district boundaries (OpenStreetMap, Overpass API) | API | **Done** | `district_en` / `district_th` per camera |
 | 2 | Hourly historical weather (Open-Meteo Archive API) | API | **Done** | Rain, temperature etc. per camera slot (step 7) |
 | 3 | Transit stations and points of interest (OpenStreetMap, Overpass API) | API | **Done** | Nearest rail station and nearby schools, malls etc. per camera |
-| 4 | Thai public holidays and observances (Google public calendar, iCalendar file) | File download + parsing | **Done** | Confirms the study week has no holidays |
+| 4 | Thai public holidays and observances (Google public calendar, iCalendar file) | File download + parsing | **Done** | Confirms the study week has no holidays (tested automatically on every pipeline run) |
 | 5 | Citizen reports (Traffy Fondue public API) | API | **Done** | Flooding and traffic-jam reports by time and location |
 
 Count toward the requirement: **5 datasets from 4 different providers** (OpenStreetMap, Open-Meteo, Google Calendar, Traffy Fondue). The requirement is 3. Sources 1 and 3 both come from OpenStreetMap; even counting them as one, there are 4 sources.
@@ -236,6 +236,10 @@ We first tried the Nager.Date holiday API. It does not cover Thailand (it return
 ### Result
 - **No holiday or observance falls in 25–31 Aug 2026.** The nearest are the Queen Mother's Birthday (12 Aug, 13 days before) and the anniversary of King Bhumibol's death (13 Oct).
 - So the study week was an **ordinary working week** (Tue–Fri and Mon working days, Sat–Sun weekend). Weekday vs. weekend comparisons are not distorted by a holiday.
+- **How the data is used:** no analysis needs a holiday column, because the week has none. Instead, the calendar is a precondition that is tested.
+  - The data quality checks (`src/check_data_quality.py`, the last pipeline stage) read `thai_holidays_2026.parquet` on every run.
+  - The run fails if any holiday or observance falls in 25–31 Aug.
+  - So the claim "an ordinary week" is re-verified from the scraped data, not just stated once.
 
 ### Files
 | File | Content |
@@ -298,6 +302,8 @@ The API's own category field (`problem_type_abdul`) is **empty** for every repor
 | Mon 31 Aug | 14.8 | 34 | 4.4% |
 
 Correlation between daily rain and flooding reports: **r = 0.74**. These are two completely independent sources (a weather model and citizens' reports), so this supports both datasets. With only 7 days it is indicative, not proof. Flooding reports peak in the afternoon (14:00–17:00), matching the afternoon rain.
+
+One report lies outside Bangkok (Pathum Thani, 14.06 N 100.14 E). It is far from every camera, so no analysis uses it; the pipeline's quality checks confirm this on every run.
 
 ### Files
 | File | Content |

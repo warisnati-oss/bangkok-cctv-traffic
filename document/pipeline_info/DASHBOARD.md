@@ -18,11 +18,13 @@ statistics behind them sit in small print or on the method page.
 | `cameras.parquet` | 100 cameras: location, full Thai name, district, road, daily-pattern cluster, level thresholds, vehicle mix, unusual-congestion episodes |
 | `districts.geojson` | Bangkok district outlines (OpenStreetMap) |
 | `traffy.parquet` | Traffy Fondue traffic-jam and flooding reports |
-| `tables/` | results of analyses A-H and the student-model comparison |
+| `tables/` | results of analyses A-F and H and the student-model comparison |
 | `frames/` | 2,701 sample frames with the model's boxes: every camera, every day, at 08:00, 12:00, 17:20 and 20:00 (nearest usable frame within 30 minutes) |
 | `anomalies/` | the 12 strongest unusual-congestion episodes: frame at the peak and the same time on a usual day |
 
 - The app caches the data keyed on the files' modification time, so a rebuild shows up without restarting.
+- Before the app sees new data, the pipeline's last stage (`src/check_data_quality.py`) checks the dashboard files
+  (same rows and vehicle total as the analysis table, valid traffic levels, every sample frame present).
 - Deployment: GitHub repository → Streamlit Community Cloud, main file `dashboard/app.py`, Python 3.12, pinned
   versions in `dashboard/requirements.txt`, theme in `.streamlit/config.toml`.
 
@@ -47,7 +49,8 @@ Counts measure how crowded the road looks, not speed, so "very busy" usually mea
 
 **🚦 Overview: when to travel, where to avoid**
 - Four advice cards computed from the data on load (equal weight per camera, each camera relative to its own average):
-  weekday evening (busiest 17:00-17:30; at 19:00 traffic is 45% lower), weekday morning (leave before 07:00),
+  weekday evening (busiest 17:00-17:30; at 19:00 the count is 45% lower; the card
+  headline says "at least a third", since the model misses more vehicles after dark, see VEHICLE_COUNTING.md vc_e07), weekday morning (leave before 07:00),
   weekends (busiest 11:00-14:30, not the evening), and the three locations with the strongest evening rush.
 - A day × hour grid of the whole week in the four traffic levels (city average per hour, levels from the week's
   percentiles; hours with fewer than 50 cameras imaged are left blank, e.g. the 27 Aug morning outage).
@@ -91,8 +94,6 @@ Counts measure how crowded the road looks, not speed, so "very busy" usually mea
   confidence intervals on the main pages; readers found them hard to interpret. They were replaced by traffic levels,
   vehicles per frame and direct answers.
 - **All four time windows, not just two peaks**, wherever the app summarises a day.
-- **Forecasting page removed.** Analysis G showed that no model beats "the usual level at this time" with one week of
-  data, so a forecasting page would only restate the daily routine. The experiment stays in ANALYSIS.md, section G.
 - **Sample-frame day picker shows the date and "weekend" only.** Daily rain amounts were tried there and removed: they
   distracted from choosing a day, and rain is covered on the weather page.
 

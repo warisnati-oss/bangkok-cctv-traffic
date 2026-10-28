@@ -1,0 +1,13 @@
+,threshold 0.30,threshold 0.40,threshold 0.50
+vehicles per frame,15.29,12.44,10.68
+motorcycle share,0.172,0.165,0.158
+weekday evening peak,17:00,17:00,17:00
+weekday morning peak,07:30,07:30,07:30
+weekend peak,12:30,12:30,12:30
+18:30 below evening peak,0.298,0.322,0.327
+19:00 below evening peak,0.413,0.449,0.468
+06:30 below morning peak,0.231,0.228,0.225
+weekend peak below weekday peak,0.225,0.208,0.196
+top-3 evening-rush cameras,196 141 170,196 170 141,196 170 141
+top-10 overlap with 0.40,9/10,10/10,10/10
+weekday curve corr with 0.40,0.9989,1.0,0.9996

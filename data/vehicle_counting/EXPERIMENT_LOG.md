@@ -197,3 +197,43 @@ The checkpoint remains the best student. **Counting model: `rfdetr_s_ckpt`, thre
 - Per camera mean 3.1-30.8 vehicles per frame (median 12.0); no camera has > 30% zero frames.
 - Sudden drops (>= 10 vehicles to <= 20% of that 10 min later): 561 of 33,572 eligible pairs (1.7%). Visual check of 32: ~25 real traffic changes (signal cycles, queues clearing), 3 image glitches missed by cleaning step 2 (camera 556 grey smears, one green-corrupted frame), 2 view blocked by a bus next to the camera, 2 unclear (wet night glare). Extrapolated ~50 corrupted frames (< 0.1% of frames) counted as near-empty: a known limitation, too few to affect hourly/daily totals.
 - Example frames with boxes for the report/video: `checks/example_frames.png`.
+
+## vc_e07_count_validation (2026-10-28)
+**Goal:** evidence on count quality that does not rest on the teacher alone (all earlier scores = agreement with the teacher). CPU only, saved outputs, no model re-run, no hand labels.
+
+**1. Independent detector** (Grounding DINO base, 4 COCO classes, score >= 0.35; not part of the teacher) on the 200 vc_e01 frames, IoU >= 0.5:
+
+| run | boxes | share of GDINO boxes found | share confirmed by GDINO | count corr | count MAE vs GDINO |
+|---|---|---|---|---|---|
+| student (RF-DETR-S, 0.40) | 2120 | 0.912 | 0.524 | 0.832 | 4.71 |
+| teacher (ens_v1) | 2203 | 0.897 | 0.496 | 0.811 | 5.06 |
+| RF-DETR-L alone | 1280 | 0.772 | 0.734 | 0.872 | 1.71 |
+| YOLO26-x 1280 alone | 1702 | 0.758 | 0.542 | 0.844 | 3.18 |
+
+Test cameras only (40 frames): student 0.890 / teacher 0.890 of GDINO boxes found. The student agrees with an independent model as well as the teacher does. GDINO misses dense distant traffic, so "confirmed" shares are low for every model that finds it.
+
+**2. Visual audit:** 24 frames from the 20 test cameras (6 day_dry, 6 day_rain, 6 dusk, 6 night, random seed 531). Sheets (`sheets/audit_*.png`) show the raw frame next to the student's boxes. Each frame was judged by Claude for false boxes and missed vehicles (`results/visual_audit.csv`, with notes):
+
+| bucket | boxes | false | missed | precision | recall | bias |
+|---|---|---|---|---|---|---|
+| day_dry | 89 | 1 | 12 | 0.989 | 0.880 | -11.0% |
+| day_rain | 88 | 1 | 18 | 0.989 | 0.829 | -16.2% |
+| dusk | 43 | 1 | 15 | 0.977 | 0.737 | -24.6% |
+| night | 77 | 1 | 27 | 0.987 | 0.738 | -25.2% |
+| all | 297 | 4 | 72 | 0.987 | 0.803 | -18.6% |
+
+- Misses are mostly parked vehicles (motorcycle rows, parked cars), distant vehicles at the end of queues, and night-time riders in glare/rain.
+- False boxes: an advertising kiosk as a bus, one car boxed twice, a truck box over two cars, one box spanning two cars.
+- Implication: the dusk/night undercount is about twice the daytime one, so evening-to-night drops are overstated. With these rates, 19:00 is ~35% (not 45%) below the weekday evening peak. The rates are rough (6 frames per bucket).
+
+**3. Threshold sensitivity** (recount at 0.30 / 0.40 / 0.50 from `detections.parquet`, dashboard definitions):
+- vehicles per frame: 15.29 / 12.44 / 10.68
+- peaks are the same at all three thresholds: weekday evening 17:00, morning 07:30, weekend 12:30
+- 19:00 below peak: 41.3% / 44.9% / 46.8%
+- 06:30 below morning peak: 23.1% / 22.8% / 22.5%
+- weekend peak below weekday peak: 22.5% / 20.8% / 19.6%
+- motorcycle share: 17.2% / 16.5% / 15.8%
+- top-3 evening-rush cameras: same set (196, 170, 141); top-10 overlap with 0.40 is 9/10 and 10/10
+- weekday curve correlation with 0.40: 0.9989 / 1 / 0.9996
+
+**Findings:** the counts are a consistent undercount ("vehicles the model can see", ~1 in 5 missed) with almost no false alarms. Patterns and headline findings do not depend on the count threshold. The day-vs-night comparison is the one the undercount biases; this is noted in VEHICLE_COUNTING.md, ANALYSIS.md and INSIGHTS.md.
