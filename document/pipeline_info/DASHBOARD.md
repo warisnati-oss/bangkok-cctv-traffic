@@ -19,7 +19,7 @@ statistics behind them sit in small print or on the method page.
 | `districts.geojson` | Bangkok district outlines (OpenStreetMap) |
 | `traffy.parquet` | Traffy Fondue traffic-jam and flooding reports |
 | `tables/` | results of analyses A-F and H, the student-model comparison, the count checks (vc_e07), the sizes of the scraped data and the latest quality-check results (`quality_checks.csv`, written by `check_data_quality.py`) |
-| `method/` | one night frame from the visual count check, for the method page |
+| `method/` | images for the method page: one white, one test-pattern and one broken frame, and a night frame from the visual count check |
 | `frames/` | 2,701 sample frames with the model's boxes: every camera, every day, at 08:00, 12:00, 17:20 and 20:00 (nearest usable frame within 30 minutes) |
 | `anomalies/` | the 12 strongest unusual-congestion episodes: frame at the peak and the same time on a usual day |
 
