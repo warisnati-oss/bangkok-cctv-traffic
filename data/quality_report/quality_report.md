@@ -1,6 +1,6 @@
 # Data quality report
 
-Generated 2026-10-28 10:39 by `src/check_data_quality.py`: **40 of 40 checks passed**.
+Generated 2026-10-30 22:47 by `src/check_data_quality.py`: **40 of 40 checks passed**.
 
 | area | check | result | detail |
 |---|---|---|---|

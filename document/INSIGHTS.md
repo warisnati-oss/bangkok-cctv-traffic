@@ -50,7 +50,7 @@ one particular day.
 - "Unusual congestion" = clearly more vehicles than at the same time on other days, for at least 20 minutes
   (e.g. a crash, a breakdown, flooding, an event). We found **103 episodes at 48 cameras** in 7 days.
 - **What an episode does:** the count jumps from about **9 to 21 vehicles (2.4×)** and lasts about **30 minutes**
-  (8% last over an hour). 84% reach the "very busy" level. Half happen in rush hours, most often at 17:00, when the road
+  (8% last an hour or more). 84% reach the "very busy" level. Half happen in rush hours, most often at 17:00, when the road
   is already full.
 - **They are real events:** during episodes a citizen traffic-jam or flooding report on Traffy Fondue within 500 m is
   **3× more likely** than at other times (not chance: p = 0.008). Reported episodes are heavier (+183% vs +136%).

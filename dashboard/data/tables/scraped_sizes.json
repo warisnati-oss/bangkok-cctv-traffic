@@ -1,0 +1,10 @@
+{
+  "districts": 50,
+  "places": 1799,
+  "rail_stations": 180,
+  "weather_hours": 16800,
+  "holidays": 28,
+  "traffy_reports": 7243,
+  "traffy_near_camera": 1127,
+  "traffy_jam_flood": 568
+}

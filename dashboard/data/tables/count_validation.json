@@ -1,0 +1,190 @@
+{
+  "independent_detector": [
+    {
+      "subset": "all 200 frames",
+      "frames": 200,
+      "run": "student (RF-DETR-S)",
+      "boxes": 2120,
+      "share_confirmed_by_gdino": 0.524,
+      "share_of_gdino_found": 0.912,
+      "count_corr_with_gdino": 0.832,
+      "count_mae_vs_gdino": 4.71
+    },
+    {
+      "subset": "all 200 frames",
+      "frames": 200,
+      "run": "teacher (ens_v1)",
+      "boxes": 2203,
+      "share_confirmed_by_gdino": 0.496,
+      "share_of_gdino_found": 0.897,
+      "count_corr_with_gdino": 0.811,
+      "count_mae_vs_gdino": 5.06
+    },
+    {
+      "subset": "all 200 frames",
+      "frames": 200,
+      "run": "RF-DETR-L alone",
+      "boxes": 1280,
+      "share_confirmed_by_gdino": 0.734,
+      "share_of_gdino_found": 0.772,
+      "count_corr_with_gdino": 0.872,
+      "count_mae_vs_gdino": 1.71
+    },
+    {
+      "subset": "all 200 frames",
+      "frames": 200,
+      "run": "YOLO26-x 1280 alone",
+      "boxes": 1702,
+      "share_confirmed_by_gdino": 0.542,
+      "share_of_gdino_found": 0.758,
+      "count_corr_with_gdino": 0.844,
+      "count_mae_vs_gdino": 3.18
+    },
+    {
+      "subset": "test cameras only",
+      "frames": 40,
+      "run": "student (RF-DETR-S)",
+      "boxes": 454,
+      "share_confirmed_by_gdino": 0.515,
+      "share_of_gdino_found": 0.89,
+      "count_corr_with_gdino": 0.735,
+      "count_mae_vs_gdino": 5.03
+    },
+    {
+      "subset": "test cameras only",
+      "frames": 40,
+      "run": "teacher (ens_v1)",
+      "boxes": 468,
+      "share_confirmed_by_gdino": 0.5,
+      "share_of_gdino_found": 0.89,
+      "count_corr_with_gdino": 0.746,
+      "count_mae_vs_gdino": 5.22
+    },
+    {
+      "subset": "test cameras only",
+      "frames": 40,
+      "run": "RF-DETR-L alone",
+      "boxes": 286,
+      "share_confirmed_by_gdino": 0.738,
+      "share_of_gdino_found": 0.802,
+      "count_corr_with_gdino": 0.885,
+      "count_mae_vs_gdino": 1.82
+    },
+    {
+      "subset": "test cameras only",
+      "frames": 40,
+      "run": "YOLO26-x 1280 alone",
+      "boxes": 367,
+      "share_confirmed_by_gdino": 0.548,
+      "share_of_gdino_found": 0.764,
+      "count_corr_with_gdino": 0.788,
+      "count_mae_vs_gdino": 3.3
+    }
+  ],
+  "threshold_sensitivity": {
+    "threshold 0.30": {
+      "vehicles per frame": "15.29",
+      "motorcycle share": "0.172",
+      "weekday evening peak": "17:00",
+      "weekday morning peak": "07:30",
+      "weekend peak": "12:30",
+      "18:30 below evening peak": "0.298",
+      "19:00 below evening peak": "0.413",
+      "06:30 below morning peak": "0.231",
+      "weekend peak below weekday peak": "0.225",
+      "top-3 evening-rush cameras": "196 141 170",
+      "top-10 overlap with 0.40": "9/10",
+      "weekday curve corr with 0.40": "0.9989"
+    },
+    "threshold 0.40": {
+      "vehicles per frame": "12.44",
+      "motorcycle share": "0.165",
+      "weekday evening peak": "17:00",
+      "weekday morning peak": "07:30",
+      "weekend peak": "12:30",
+      "18:30 below evening peak": "0.322",
+      "19:00 below evening peak": "0.449",
+      "06:30 below morning peak": "0.228",
+      "weekend peak below weekday peak": "0.208",
+      "top-3 evening-rush cameras": "196 170 141",
+      "top-10 overlap with 0.40": "10/10",
+      "weekday curve corr with 0.40": "1.0"
+    },
+    "threshold 0.50": {
+      "vehicles per frame": "10.68",
+      "motorcycle share": "0.158",
+      "weekday evening peak": "17:00",
+      "weekday morning peak": "07:30",
+      "weekend peak": "12:30",
+      "18:30 below evening peak": "0.327",
+      "19:00 below evening peak": "0.468",
+      "06:30 below morning peak": "0.225",
+      "weekend peak below weekday peak": "0.196",
+      "top-3 evening-rush cameras": "196 170 141",
+      "top-10 overlap with 0.40": "10/10",
+      "weekday curve corr with 0.40": "0.9996"
+    }
+  },
+  "visual_audit": [
+    {
+      "bucket": "day_dry",
+      "frames": 6,
+      "student_boxes": 89.0,
+      "false_boxes": 1.0,
+      "missed": 12.0,
+      "true_seen": 100.0,
+      "count_error_per_frame": 1.833,
+      "precision": 0.989,
+      "recall": 0.88,
+      "count_bias": -0.11
+    },
+    {
+      "bucket": "day_rain",
+      "frames": 6,
+      "student_boxes": 88.0,
+      "false_boxes": 1.0,
+      "missed": 18.0,
+      "true_seen": 105.0,
+      "count_error_per_frame": 3.167,
+      "precision": 0.989,
+      "recall": 0.829,
+      "count_bias": -0.162
+    },
+    {
+      "bucket": "dusk",
+      "frames": 6,
+      "student_boxes": 43.0,
+      "false_boxes": 1.0,
+      "missed": 15.0,
+      "true_seen": 57.0,
+      "count_error_per_frame": 2.333,
+      "precision": 0.977,
+      "recall": 0.737,
+      "count_bias": -0.246
+    },
+    {
+      "bucket": "night",
+      "frames": 6,
+      "student_boxes": 77.0,
+      "false_boxes": 1.0,
+      "missed": 27.0,
+      "true_seen": 103.0,
+      "count_error_per_frame": 4.333,
+      "precision": 0.987,
+      "recall": 0.738,
+      "count_bias": -0.252
+    },
+    {
+      "bucket": "all",
+      "frames": 24,
+      "student_boxes": 297.0,
+      "false_boxes": 4.0,
+      "missed": 72.0,
+      "true_seen": 365.0,
+      "count_error_per_frame": 2.917,
+      "precision": 0.987,
+      "recall": 0.803,
+      "count_bias": -0.186
+    }
+  ]
+}

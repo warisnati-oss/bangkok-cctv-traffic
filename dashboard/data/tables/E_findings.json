@@ -1,0 +1,144 @@
+{
+  "overall_share": {
+    "car": 0.736,
+    "motorcycle": 0.1649,
+    "bus": 0.0229,
+    "truck": 0.0762
+  },
+  "weekday_motorcycle_share_by_hour": {
+    "6": 16.4,
+    "7": 21.1,
+    "8": 23.2,
+    "9": 20.6,
+    "10": 19.1,
+    "11": 18.4,
+    "12": 17.6,
+    "13": 16.2,
+    "14": 16.1,
+    "15": 16.5,
+    "16": 16.9,
+    "17": 19.4,
+    "18": 16.6,
+    "19": 9.8,
+    "20": 9.6,
+    "21": 10.8
+  },
+  "weekday_truck_share_by_hour": {
+    "6": 6.7,
+    "7": 5.5,
+    "8": 6.5,
+    "9": 9.5,
+    "10": 11.4,
+    "11": 10.8,
+    "12": 10.1,
+    "13": 10.1,
+    "14": 9.8,
+    "15": 9.1,
+    "16": 7.6,
+    "17": 6.1,
+    "18": 4.4,
+    "19": 2.8,
+    "20": 3.3,
+    "21": 3.5
+  },
+  "share_by_light_period": {
+    "day": {
+      "car": 72.09,
+      "motorcycle": 17.39,
+      "bus": 2.31,
+      "truck": 8.21
+    },
+    "dusk": {
+      "car": 83.74,
+      "motorcycle": 11.03,
+      "bus": 2.25,
+      "truck": 2.98
+    },
+    "night": {
+      "car": 85.68,
+      "motorcycle": 9.17,
+      "bus": 2.15,
+      "truck": 3.0
+    }
+  },
+  "highest_motorcycle_share": {
+    "118": {
+      "location_en": "Ratchada-Sutthisan Intersection",
+      "motorcycle": 54.5
+    },
+    "603": {
+      "location_en": "Silom-Naradhiwas Intersection",
+      "motorcycle": 50.4
+    },
+    "500": {
+      "location_en": "Mit Samphan Intersection",
+      "motorcycle": 44.8
+    },
+    "370": {
+      "location_en": "Thewet Intersection",
+      "motorcycle": 41.3
+    },
+    "371": {
+      "location_en": "Thewet Intersection",
+      "motorcycle": 37.7
+    }
+  },
+  "lowest_motorcycle_share": {
+    "572": {
+      "location_en": "Borommaratchachonnani Elevated Road (Taling Chan on-ramp)",
+      "motorcycle": 0.1
+    },
+    "1188": {
+      "location_en": "Phutthamonthon Sai 2 Road Junction",
+      "motorcycle": 0.1
+    },
+    "939": {
+      "location_en": "Mahatthai Intersection",
+      "motorcycle": 0.1
+    },
+    "1815": {
+      "location_en": "Rama 9 Intersection",
+      "motorcycle": 0.9
+    },
+    "126": {
+      "location_en": "Footbridge near Soi Ratchadaphisek 30 on Ratchadaphisek Road",
+      "motorcycle": 2.2
+    }
+  },
+  "highest_truck_share": {
+    "1188": {
+      "location_en": "Phutthamonthon Sai 2 Road Junction",
+      "truck": 31.4
+    },
+    "529": {
+      "location_en": "Phutthamonthon Sai 2 Road Junction (inbound)",
+      "truck": 19.3
+    },
+    "36": {
+      "location_en": "Near the police box and BRT Ratchapruek Station on Ratchapruek Road",
+      "truck": 18.2
+    },
+    "70": {
+      "location_en": "Near Thanachart Bank Public Company Limited,Branch Bang Khunphrom on Sam Sen Road",
+      "truck": 15.7
+    },
+    "239": {
+      "location_en": "Footbridge near Triamudomsuksa School on Phayathai Road",
+      "truck": 13.7
+    }
+  },
+  "motorcycle_share_by_camera_type": {
+    "footbridge": 11.5,
+    "intersection": 18.9,
+    "roadside": 15.2
+  },
+  "motorcycle_share_by_cluster": {
+    "0": 13.7,
+    "1": 12.2,
+    "2": 15.9
+  },
+  "motorcycle_share_range": [
+    0.1,
+    54.5
+  ]
+}

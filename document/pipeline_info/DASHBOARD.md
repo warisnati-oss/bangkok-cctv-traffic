@@ -18,7 +18,8 @@ statistics behind them sit in small print or on the method page.
 | `cameras.parquet` | 100 cameras: location, full Thai name, district, road, daily-pattern cluster, level thresholds, vehicle mix, unusual-congestion episodes |
 | `districts.geojson` | Bangkok district outlines (OpenStreetMap) |
 | `traffy.parquet` | Traffy Fondue traffic-jam and flooding reports |
-| `tables/` | results of analyses A-F and H and the student-model comparison |
+| `tables/` | results of analyses A-F and H, the student-model comparison, the count checks (vc_e07), the sizes of the scraped data and the latest quality-check results (`quality_checks.csv`, written by `check_data_quality.py`) |
+| `method/` | one night frame from the visual count check, for the method page |
 | `frames/` | 2,701 sample frames with the model's boxes: every camera, every day, at 08:00, 12:00, 17:20 and 20:00 (nearest usable frame within 30 minutes) |
 | `anomalies/` | the 12 strongest unusual-congestion episodes: frame at the peak and the same time on a usual day |
 
@@ -86,7 +87,25 @@ Counts measure how crowded the road looks, not speed, so "very busy" usually mea
   nearby are 3× more likely during episodes, but 96 of 103 were never reported.
 
 **🛠️ How it was built**
-- Pipeline diagram, the teacher-student counting model explained, student comparison, data quality, sources and licences.
+- Pipeline diagram, then one tab per step (tab names in English in both languages). Each tab opens with why the
+  step exists, what was done and the result; the detail sits in expanders so the tab stays short. Numbers are read
+  from the data files except a few fixed facts from DATA_CLEANING.md (61,319 images, 458 duplicates, 51 fixes).
+  1. Data cleaning: the seven steps and the usable share; expanders: one example each of a white, test-pattern and
+     broken frame with the rule that caught it, the causes of missing slots, four camera-name fixes, the day / dusk /
+     night split.
+  2. Web scraping: the five sources, what each gave and where it is used; expanders: how each was collected and
+     checked, daily rain vs citizen flooding reports (bar + line, r computed on load), the Traffy keyword rules.
+  3. Counting model: the teacher-student method; expanders: the teacher's box rule, the camera split; the student
+     comparison table, with AP50 per vehicle type in an expander.
+  4. Count accuracy: the three vc_e07 checks with full tables (independent detector, visual check by condition with a
+     night example, threshold sensitivity including the 19:00 drop) and why the overview card says "at least a third".
+  5. Analysis table: one row per camera and slot, empty instead of 0, each camera relative to its own average;
+     expanders: the column groups and a worked "times normal" example (the camera with the strongest evening rush).
+  6. Analyses: one expander per analysis A-F and H with the method in plain words, the main result and the page that
+     shows it.
+  7. Data quality: the automatic checks summarised by area, all rules in an expander, slot status and usable-frame
+     coverage.
+- Sources and licences below the tabs.
 
 ## Design decisions
 

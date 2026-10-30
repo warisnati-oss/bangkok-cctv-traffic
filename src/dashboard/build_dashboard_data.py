@@ -7,7 +7,9 @@ The dashboard never reads the 1.6 GB image set or runs a model: it reads these f
                          mean count, morning/evening rush, motorcycle share, anomaly episodes (an_H)
     districts.geojson    Bangkok district boundaries (OpenStreetMap)
     traffy.parquet       citizen traffic-jam / flooding reports (time, place, category)
-    tables/*.csv|json    results of analyses A-H and vehicle-counting evaluation
+    tables/*.csv|json    results of analyses A-F and H, vehicle-counting evaluation and count checks (vc_e07),
+                         sizes of the scraped data; check_data_quality.py adds quality_checks.csv afterwards
+    method/              one night frame from the visual count check (vc_e07), for the method page
     frames/              sample frames for every camera, every day, at 08:00, 12:00, 17:20 and 20:00
                          (nearest usable frame within 30 min), native size, with the counting
                          model's boxes drawn (score >= 0.40)
@@ -114,11 +116,46 @@ def main():
         "episodes.csv": ANALYSIS / "an_H_anomaly" / "episodes.csv",
         "H_findings.json": ANALYSIS / "an_H_anomaly" / "findings.json",
         "student_comparison.csv": VC / "vc_e05_full_training" / "results" / "summary.csv",
+        "count_validation.json": VC / "vc_e07_count_validation" / "results" / "findings.json",
     }
     for name, src in tables.items():
         shutil.copy(src, OUT / "tables" / name)
     status = a["status"].value_counts().rename_axis("status").reset_index(name="slots")
     status.to_csv(OUT / "tables" / "status_counts.csv", index=False)
+
+    # sizes of the scraped data and one night frame of the visual count check, for the method page
+    ext = PROJECT / "data" / "external"
+    poi = pd.read_parquet(ext / "osm_poi.parquet")
+    traffy_all = pd.read_parquet(ext / "traffy_reports.parquet")
+    scraped = {
+        "districts": len(json.loads((ext / "bangkok_districts.geojson").read_text())["features"]),
+        "places": len(poi),
+        "rail_stations": int(poi["category"].isin(["rail_transit", "srt_rail"]).sum()),
+        "weather_hours": len(pd.read_parquet(ext / "weather_hourly.parquet")),
+        "holidays": len(pd.read_parquet(ext / "thai_holidays_2026.parquet")),
+        "traffy_reports": len(traffy_all),
+        "traffy_near_camera": int(traffy_all["near_camera"].sum()),
+        "traffy_jam_flood": int(traffy_all["category"].isin(["traffic_jam", "flooding"]).sum()),
+    }
+    (OUT / "tables" / "scraped_sizes.json").write_text(json.dumps(scraped, indent=2))
+    for key in ["B_spatial", "C_clusters", "E_mix", "F_context"]:
+        shutil.copy(ANALYSIS / f"an_{key}" / "findings.json", OUT / "tables" / f"{key[0]}_findings.json")
+    # daily rain (mean over the 9 weather grid cells, hours labelled by their end) vs citizen flooding reports
+    w = pd.read_parquet(ext / "weather_hourly.parquet").drop_duplicates(["grid_lat", "grid_lon", "hour_end"])
+    rain = w.assign(date=w["hour_end"].dt.date).groupby(["date", "grid_lat", "grid_lon"])["precipitation"].sum().groupby("date").mean()
+    flood = traffy_all[traffy_all["category"] == "flooding"].groupby(traffy_all["timestamp"].dt.date).size()
+    pd.DataFrame({"rain_mm": rain.round(1), "flooding_reports": flood}).dropna().rename_axis("date").reset_index() \
+        .to_csv(OUT / "tables" / "rain_flood_daily.csv", index=False)
+
+    (OUT / "method").mkdir()
+    Image.open(PROJECT / "document" / "pipeline_info" / "images" / "vehicle_counting" / "vc_e07_audit_night.png") \
+        .convert("RGB").save(OUT / "method" / "audit_night.jpg", quality=85)
+    # one example of each kind of frame that shows no road (first in time order)
+    flagged = pd.read_parquet(PROCESSED / "image_index_flagged.parquet")
+    for status in ["blank", "test_pattern", "glitch"]:
+        row = flagged[flagged["status"] == status].sort_values("timestamp").iloc[0]
+        img = Image.open(DATASET / row["file_path"]).convert("RGB")
+        img.resize((352, round(352 * img.height / img.width))).save(OUT / "method" / f"bad_{status}.jpg", quality=85)
 
     # sample frames with boxes: every camera, every day, 4 times of day
     dets = pd.read_parquet(VC / "vc_e06_count_all" / "detections.parquet")

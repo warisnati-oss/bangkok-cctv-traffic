@@ -106,8 +106,10 @@ Validation: all 36 flagged frames were checked by eye and all are glitches. Rand
 
 | cause | missing slots |
 |---|---|
-| **System-wide outage, 27 Aug 06:00–09:00** (about 90% of all cameras missing for 3 hours) | 1,563 |
-| Scattered misses, almost all a single slot (longest: camera 196, 50 min on 30 Aug from 11:40) | ~400 |
+| **System-wide outage, 27 Aug 06:00–09:00** (slots 06:10–08:50; about 97 of 100 cameras missing in most slots) | 1,536 |
+| Scattered misses, almost all a single slot (longest: camera 196, 50 min on 30 Aug from 11:40) | 425 |
+
+(27 Aug has 1,563 missing slots in total: the 1,536 from the outage plus 27 scattered later in the day.)
 
 Other days have only 31–111 missing slots each.
 

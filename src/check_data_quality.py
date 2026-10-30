@@ -2,7 +2,8 @@
 
 Each check is a rule the data must satisfy (row counts, unique keys, value ranges, joins that lose nothing, files
 the dashboard needs). Every result is written to data/quality_report.{md,csv}; the script exits with code 1 if any
-check fails, so run_pipeline.py stops and a broken table never reaches the dashboard unnoticed.
+check fails, so run_pipeline.py stops and a broken table never reaches the dashboard unnoticed. A copy of the
+results goes to dashboard/data/tables/quality_checks.csv for the dashboard's method page.
 
 Inputs: dataset/cctv_dataset/cctv_info.csv, data/processed/, data/external/, data/vehicle_counting/vc_e06_count_all/,
         data/analysis/, dashboard/data/
@@ -156,6 +157,7 @@ def main():
     n_fail = (report["result"] == "FAIL").sum()
     OUT.mkdir(parents=True, exist_ok=True)
     report.to_csv(OUT / "quality_report.csv", index=False)
+    report.to_csv(DASH / "tables" / "quality_checks.csv", index=False)  # shown on the dashboard's method page
     lines = [f"# Data quality report", "",
              f"Generated {datetime.now():%Y-%m-%d %H:%M} by `src/check_data_quality.py`: "
              f"**{len(report) - n_fail} of {len(report)} checks passed**.", "",
