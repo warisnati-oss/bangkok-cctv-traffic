@@ -1152,7 +1152,7 @@ def episode_overview(b, summ, prof, minutes, h):
             t("ชนิด", "kind"): show["kind"].map(lambda k: t(MARKS[k][0] + " " + MARKS[k][1], MARKS[k][0] + " " + MARKS[k][2])),
             t("วัน เวลา", "when"): [f"{date_label(a)} {a:%H:%M}–{z + pd.Timedelta('10min'):%H:%M}" for a, z in zip(show["start"], show["end"])],
             t("นาน (นาที)", "minutes"): show["minutes"].round().astype(int),
-            t("รถ: ปกติ → ตอนเกิดเหตุ", "vehicles: usual → during"): [f"{u:.0f} → {o:.0f}" for u, o in zip(show["expected"], show["observed"])],
+            t("รถ: วันอื่นเวลาเดียวกัน → ตอนเกิดเหตุ", "vehicles: other days → during"): [f"{u:.0f} → {o:.0f}" for u, o in zip(show["expected"], show["observed"])],
             t("มีคนแจ้งแถวนั้น", "reported nearby"): show["report"].map({True: t("มี", "yes"), False: ""}),
         }), hide_index=True, width="stretch")
         st.caption(t("เรียงจากรุนแรงที่สุด (สูงกว่าปกติมากที่สุดเมื่อเทียบกับความแกว่งปกติของกล้องนั้น)",

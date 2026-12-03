@@ -117,7 +117,7 @@ cuts (vc_e13) was tried and not used: it changes what "busy" means.
 
 **⚠️ Unusual congestion**
 - Definition in one line: clearly more vehicles than at the same time on other days, for at least 20 minutes.
-- Four fact tiles in counts, not ratios: vehicles in frame usual → during (about 9 → 21), how long (about 30 minutes),
+- Four fact tiles in counts, not ratios: vehicles in frame at the same time on other days → during (about 9 → 21; the episode tab's 14 → 22 is the same day just before → peak), how long (about 30 minutes),
   how severe (78 of 103 reach "very busy"), when (mostly 17:00; 52 of 103 in rush hours).
 - The rest sits in four tabs, so the page is no longer a long scroll:
   - What happens: a one-line summary and three tiles measured against the hour before the episode, not the usual
