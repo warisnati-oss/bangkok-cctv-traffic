@@ -1,0 +1,168 @@
+{
+  "cameras": 100,
+  "frames": 50000,
+  "city_daytime_occupancy": {
+    "median": 0.126,
+    "top_quarter_from": 0.22
+  },
+  "pm_occupancy_vs_pm_count": {
+    "rho": 0.645,
+    "p": 0.0,
+    "n": 100
+  },
+  "pm_occupancy_vs_pm_rel": {
+    "rho": 0.28,
+    "p": 0.0048,
+    "n": 100
+  },
+  "top_quarter_overlap_occupancy_vs_count": {
+    "cameras_in_top_quarter": 25,
+    "also_top_quarter_by_count": 15
+  },
+  "fullest_evening": {
+    "630": {
+      "location_en": "Gesagomon Intersection",
+      "pm_occupancy": 0.486,
+      "pm_count": 17.708,
+      "pm_rel": 1.487
+    },
+    "112": {
+      "location_en": "near the police box on Thiam Ruam Mit Road",
+      "pm_occupancy": 0.474,
+      "pm_count": 39.708,
+      "pm_rel": 1.294
+    },
+    "26": {
+      "location_en": "Buk Khalo Intersection (Charoen Nakhon Road side)",
+      "pm_occupancy": 0.458,
+      "pm_count": 29.738,
+      "pm_rel": 1.237
+    },
+    "1195": {
+      "location_en": "Near the police box on Mahai Sawan Road (Inbound)",
+      "pm_occupancy": 0.417,
+      "pm_count": 27.092,
+      "pm_rel": 1.293
+    },
+    "123": {
+      "location_en": "Ratchada-Lat Phrao Intersection (Ratchadaphisek Road side)",
+      "pm_occupancy": 0.403,
+      "pm_count": 14.892,
+      "pm_rel": 1.336
+    },
+    "1103": {
+      "location_en": "Ratchada-Ratchaphruek Intersection",
+      "pm_occupancy": 0.402,
+      "pm_count": 22.123,
+      "pm_rel": 1.176
+    },
+    "432": {
+      "location_en": "Sam Yan Intersection",
+      "pm_occupancy": 0.394,
+      "pm_count": 18.892,
+      "pm_rel": 1.148
+    },
+    "125": {
+      "location_en": "Ratchada-Lat Phrao Intersection (Lat Phrao Road side)",
+      "pm_occupancy": 0.392,
+      "pm_count": 20.231,
+      "pm_rel": 1.306
+    }
+  },
+  "chronic_full_cameras": {
+    "26": {
+      "location_en": "Buk Khalo Intersection (Charoen Nakhon Road side)",
+      "pm_occupancy": 0.458,
+      "pm_count": 29.738,
+      "pm_rel": 1.237
+    },
+    "1103": {
+      "location_en": "Ratchada-Ratchaphruek Intersection",
+      "pm_occupancy": 0.402,
+      "pm_count": 22.123,
+      "pm_rel": 1.176
+    },
+    "432": {
+      "location_en": "Sam Yan Intersection",
+      "pm_occupancy": 0.394,
+      "pm_count": 18.892,
+      "pm_rel": 1.148
+    },
+    "412": {
+      "location_en": "Phra Athit Road",
+      "pm_occupancy": 0.314,
+      "pm_count": 6.954,
+      "pm_rel": 0.901
+    },
+    "119": {
+      "location_en": "Ratchada-Sutthisan Intersection",
+      "pm_occupancy": 0.274,
+      "pm_count": 20.692,
+      "pm_rel": 1.221
+    },
+    "11": {
+      "location_en": "Traffic Lights near Soi Rajavithi 6 on Rajavithi Road",
+      "pm_occupancy": 0.263,
+      "pm_count": 31.092,
+      "pm_rel": 1.134
+    },
+    "595": {
+      "location_en": "Ban Khaek Intersection",
+      "pm_occupancy": 0.26,
+      "pm_count": 20.338,
+      "pm_rel": 1.043
+    },
+    "1078": {
+      "location_en": "Footbridge in front of Wat Suwan",
+      "pm_occupancy": 0.258,
+      "pm_count": 19.554,
+      "pm_rel": 1.175
+    }
+  },
+  "busy_episodes_with_occupancy": 91,
+  "busy_episodes_really_full": 69,
+  "busy_episode_own_rank_median": 0.94,
+  "busy_episode_city_rank_median": 0.861,
+  "complaints_site_level_1km": {
+    "jam|pm_occupancy": {
+      "rho": 0.064,
+      "p": 0.5699,
+      "n": 81
+    },
+    "jam|day_occupancy": {
+      "rho": 0.042,
+      "p": 0.7089,
+      "n": 81
+    },
+    "jam|mean_count": {
+      "rho": 0.22,
+      "p": 0.0486,
+      "n": 81
+    },
+    "jam|busy_share": {
+      "rho": -0.161,
+      "p": 0.1509,
+      "n": 81
+    },
+    "jam_share|pm_occupancy": {
+      "rho": 0.084,
+      "p": 0.4573,
+      "n": 81
+    },
+    "jam_share|day_occupancy": {
+      "rho": -0.017,
+      "p": 0.8779,
+      "n": 81
+    },
+    "jam_share|mean_count": {
+      "rho": 0.279,
+      "p": 0.0116,
+      "n": 81
+    },
+    "jam_share|busy_share": {
+      "rho": -0.132,
+      "p": 0.2409,
+      "n": 81
+    }
+  }
+}

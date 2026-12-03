@@ -1,0 +1,11 @@
+{
+  "scheme": "B",
+  "cuts": [
+    0.092,
+    0.229,
+    0.379
+  ],
+  "city_mean": 0.154,
+  "city_sd": 0.106,
+  "smoothed_frames": 60467
+}

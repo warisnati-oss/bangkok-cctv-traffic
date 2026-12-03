@@ -1,0 +1,5 @@
+variant,wet % dry day,wet % dry night,wet % light-rain day,wet % rain day,wet % flood report,AUC flood vs dry day,AUC rain vs dry day,AUC dry night vs dry day
+"full image, cut at 0 (vc_e08)",14.0,46.0,30.0,30.0,27.0,0.58,0.596,0.742
+"road only, cut at 0",16.0,50.0,32.0,22.0,24.0,0.525,0.578,0.78
+"full image, vs own camera",2.0,2.0,20.0,18.0,16.0,0.594,0.638,0.408
+"road only, vs own camera",2.0,0.0,20.0,12.0,15.0,0.545,0.608,0.449

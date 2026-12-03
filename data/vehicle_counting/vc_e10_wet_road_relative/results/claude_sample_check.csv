@@ -1,0 +1,4 @@
+set,frames,looks_wet,looks_dry,unclear,notes
+"called wet, relative 1.0-2.3",36,8,28,0,many grey dry roads; umbrellas in 2 frames
+"called wet, relative >= 2.5",40,36,1,3,"puddles, shiny roads, rain haze; 1 broken frame counted as not wet"
+"called dry, random 36",36,3,33,0,2-3 possibly damp (grey or shiny at night)

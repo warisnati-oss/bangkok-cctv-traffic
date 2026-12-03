@@ -1,0 +1,92 @@
+episode,camera_id,start,location,occupancy,city_rank,own_rank,really_full
+0,170,2026-08-27 17:50:00,Footbridge near Nawati Somdet Ya Hospital on Phahon Yothin Road,0.266,0.823,0.972,True
+1,913,2026-08-28 17:20:00,S.A.B. Intersection,0.377,0.922,0.954,True
+2,170,2026-08-31 17:00:00,Footbridge near Nawati Somdet Ya Hospital on Phahon Yothin Road,0.364,0.914,0.986,True
+4,177,2026-08-28 18:20:00,Footbridge in front of Chatuchak Park on Phahon Yothin Road,0.29,0.853,0.99,True
+6,619,2026-08-30 17:10:00,Henri Dunant Intersection,0.199,0.709,0.976,False
+7,556,2026-08-28 14:30:00,Vajira Intersection,0.493,0.976,0.966,True
+8,176,2026-08-25 18:00:00,Footbridge in front of Chatuchak Park on Phahon Yothin Road,0.481,0.972,0.99,True
+12,619,2026-08-28 16:20:00,Henri Dunant Intersection,0.394,0.932,0.998,True
+13,219,2026-08-29 16:00:00,Footbridge near Soi Ratchadaphisek 14 on Ratchadaphisek Road,0.358,0.91,0.974,True
+14,179,2026-08-28 18:10:00,Footbridge in front of PHYATHAI HOSPITAL 2 on Phahon Yothin Road,0.313,0.874,0.996,True
+15,82,2026-08-29 16:20:00,Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road,0.416,0.944,0.906,True
+16,136,2026-08-26 18:10:00,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,0.358,0.91,0.98,True
+17,1076,2026-08-29 17:40:00,Footbridge near Soi Thoet Thai 21 on Ratchaphruek Road,0.234,0.776,0.909,True
+18,1063,2026-08-29 14:10:00,Opposite Chitralada Palace,0.255,0.809,0.896,True
+19,239,2026-08-28 17:10:00,Footbridge near Triamudomsuksa School on Phayathai Road,0.161,0.614,0.884,False
+20,170,2026-08-26 08:20:00,Footbridge near Nawati Somdet Ya Hospital on Phahon Yothin Road,0.197,0.705,0.938,False
+21,82,2026-08-28 15:30:00,Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road,0.452,0.961,0.968,True
+22,1063,2026-08-28 17:00:00,Opposite Chitralada Palace,0.244,0.792,0.888,True
+23,529,2026-08-29 16:10:00,Phutthamonthon Sai 2 Road Junction (inbound),0.059,0.218,0.653,False
+24,556,2026-08-28 18:10:00,Vajira Intersection,0.504,0.98,0.968,True
+25,176,2026-08-31 16:50:00,Footbridge in front of Chatuchak Park on Phahon Yothin Road,0.338,0.896,0.96,True
+26,239,2026-08-30 08:00:00,Footbridge near Triamudomsuksa School on Phayathai Road,0.213,0.739,0.95,False
+28,1070,2026-08-25 16:30:00,Footbridge near Soi Phahon Yothin 18/2 on Phahon Yothin Road,0.319,0.88,0.952,True
+30,206,2026-08-26 18:10:00,Footbridge near Soi Narathiwas 20 on Narathiwas Road,0.122,0.485,0.881,False
+31,556,2026-08-30 15:50:00,Vajira Intersection,0.382,0.925,0.905,True
+32,224,2026-08-28 18:10:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.366,0.916,0.994,True
+33,224,2026-08-31 13:40:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.248,0.798,0.94,True
+34,219,2026-08-29 17:20:00,Footbridge near Soi Ratchadaphisek 14 on Ratchadaphisek Road,0.374,0.921,0.976,True
+35,224,2026-08-31 11:10:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.265,0.823,0.958,True
+36,224,2026-08-31 17:20:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.295,0.858,0.978,True
+37,1804,2026-08-26 07:00:00,On Nut Road,0.379,0.923,0.873,True
+38,619,2026-08-30 18:30:00,Henri Dunant Intersection,0.225,0.76,0.98,True
+39,251,2026-08-29 15:30:00,Footbridge near Dishongsaram Temple on Phetchaburi Road,0.188,0.685,0.875,False
+40,169,2026-08-31 07:10:00,Footbridge in front of Wat Sao Hin Near Soi Wong Sawang 3 on Wong Sawang Road,0.329,0.888,0.947,True
+41,225,2026-08-31 09:00:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.231,0.77,0.974,True
+42,913,2026-08-30 13:20:00,S.A.B. Intersection,0.283,0.845,0.897,True
+43,136,2026-08-29 17:20:00,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,0.48,0.972,0.992,True
+44,1804,2026-08-29 11:00:00,On Nut Road,0.465,0.967,0.972,True
+45,169,2026-08-25 10:40:00,Footbridge in front of Wat Sao Hin Near Soi Wong Sawang 3 on Wong Sawang Road,0.367,0.916,0.983,True
+46,228,2026-08-29 10:50:00,In front of Klang Hospital on Luang Road,0.405,0.938,0.968,True
+47,1039,2026-08-29 17:20:00,Near Naris Damrat Bridge (Khlong Mahanak),0.249,0.8,0.848,True
+48,179,2026-08-25 12:40:00,Footbridge in front of PHYATHAI HOSPITAL 2 on Phahon Yothin Road,0.206,0.725,0.964,False
+49,118,2026-08-31 13:30:00,Ratchada-Sutthisan Intersection,0.144,0.562,0.618,False
+50,194,2026-08-28 12:10:00,Footbridge near Entrance to Soi Convent on South Sathorn Road,0.405,0.938,0.958,True
+51,230,2026-08-29 16:20:00,Entrance to Soi Ranong 2 on Rama 5 Road,0.224,0.758,0.89,True
+52,230,2026-08-27 17:40:00,Entrance to Soi Ranong 2 on Rama 5 Road,0.336,0.894,0.96,True
+53,224,2026-08-31 09:10:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.28,0.842,0.974,True
+54,1063,2026-08-26 06:40:00,Opposite Chitralada Palace,0.333,0.891,0.924,True
+55,88,2026-08-27 17:20:00,Chan-Sathu Pradit Intersection,0.298,0.861,0.948,True
+56,1039,2026-08-26 06:30:00,Near Naris Damrat Bridge (Khlong Mahanak),0.313,0.874,0.936,True
+57,432,2026-08-29 10:00:00,Sam Yan Intersection,0.451,0.96,0.796,True
+58,938,2026-08-28 07:30:00,Ramkhamhaeng-Rama 9 Intersection,0.164,0.622,0.718,False
+59,228,2026-08-29 14:20:00,In front of Klang Hospital on Luang Road,0.371,0.919,0.958,True
+60,118,2026-08-31 10:10:00,Ratchada-Sutthisan Intersection,0.159,0.608,0.68,False
+61,82,2026-08-29 15:30:00,Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road,0.329,0.888,0.827,True
+62,212,2026-08-26 17:40:00,Footbridge near Big C Ratchadaphisek on Ratchadaphisek Road,0.233,0.774,0.861,True
+63,556,2026-08-28 17:20:00,Vajira Intersection,0.589,0.995,0.988,True
+64,137,2026-08-26 08:20:00,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,0.375,0.921,0.966,True
+65,206,2026-08-28 16:30:00,Footbridge near Soi Narathiwas 20 on Narathiwas Road,0.184,0.675,0.965,False
+66,572,2026-08-30 17:50:00,Borommaratchachonnani Elevated Road (Taling Chan on-ramp),0.244,0.792,0.804,True
+67,556,2026-08-30 15:00:00,Vajira Intersection,0.292,0.854,0.851,True
+68,1039,2026-08-26 11:00:00,Near Naris Damrat Bridge (Khlong Mahanak),0.278,0.838,0.908,True
+69,1815,2026-08-26 14:30:00,Rama 9 Intersection,0.444,0.957,0.91,True
+70,1070,2026-08-26 08:00:00,Footbridge near Soi Phahon Yothin 18/2 on Phahon Yothin Road,0.468,0.968,0.984,True
+72,301,2026-08-30 14:40:00,Aoo Tong Nok Intersection,0.553,0.991,0.954,True
+73,1362,2026-08-26 18:00:00,Samsen Intersection,0.084,0.326,0.629,False
+74,301,2026-08-30 17:30:00,Aoo Tong Nok Intersection,0.083,0.324,0.112,False
+75,206,2026-08-28 15:50:00,Footbridge near Soi Narathiwas 20 on Narathiwas Road,0.166,0.627,0.955,False
+76,224,2026-08-31 13:10:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.247,0.797,0.94,True
+77,224,2026-08-31 10:00:00,Footbridge near The Criminal Court on Ratchadaphisek Road,0.225,0.76,0.913,True
+78,228,2026-08-31 12:10:00,In front of Klang Hospital on Luang Road,0.359,0.911,0.952,True
+79,251,2026-08-26 11:20:00,Footbridge near Dishongsaram Temple on Phetchaburi Road,0.2,0.712,0.897,False
+81,1408,2026-08-31 10:30:00,Central barrier in front of Cyber World Tower on Thiam Ruam Mit Road,0.2,0.712,0.82,False
+82,36,2026-08-29 11:20:00,Near the police box and BRT Ratchapruek Station on Ratchapruek Road,0.255,0.809,0.933,True
+83,1039,2026-08-26 07:00:00,Near Naris Damrat Bridge (Khlong Mahanak),0.161,0.613,0.643,False
+85,603,2026-08-28 11:30:00,Silom-Naradhiwas Intersection,0.177,0.658,0.804,False
+86,1188,2026-08-27 17:20:00,Phutthamonthon Sai 2 Road Junction,0.231,0.77,0.934,True
+87,82,2026-08-28 13:30:00,Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road,0.346,0.902,0.841,True
+88,158,2026-08-25 16:00:00,Footbridge near Soi Charoen Nakhon 46 on Charoen Nakhon Road,0.41,0.941,0.964,True
+89,1063,2026-08-25 16:20:00,Opposite Chitralada Palace,0.42,0.945,0.964,True
+90,137,2026-08-28 17:20:00,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,0.344,0.901,0.95,True
+91,68,2026-08-29 09:20:00,In front of bangkokbank Worachak Branch on Worachak Road,0.516,0.983,0.986,True
+92,1063,2026-08-31 08:20:00,Opposite Chitralada Palace,0.322,0.882,0.924,True
+93,556,2026-08-31 16:50:00,Vajira Intersection,0.41,0.941,0.922,True
+94,251,2026-08-26 12:50:00,Footbridge near Dishongsaram Temple on Phetchaburi Road,0.208,0.729,0.915,False
+97,32,2026-08-31 09:20:00,Bang Yi Rue Intersection on Thoet Thai Road,0.301,0.864,0.932,True
+98,915,2026-08-28 17:40:00,Wongwian Yai,0.186,0.678,0.716,False
+99,68,2026-08-29 14:10:00,In front of bangkokbank Worachak Branch on Worachak Road,0.411,0.941,0.922,True
+100,1028,2026-08-28 17:00:00,Saphan Daeng Intersection,0.558,0.992,0.988,True
+101,68,2026-08-29 10:40:00,In front of bangkokbank Worachak Branch on Worachak Road,0.293,0.856,0.721,True
+102,1368,2026-08-29 15:40:00,Phanitchayakan Intersection,0.117,0.467,0.59,False

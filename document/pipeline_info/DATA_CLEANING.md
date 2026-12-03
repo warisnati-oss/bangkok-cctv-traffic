@@ -30,7 +30,7 @@ All scripts are in `src/`. Every output is saved as both Parquet (for code and t
 | `glitch` | 36 | 0.06% | corrupted frame, mostly flat gray |
 | `test_pattern` | 32 | 0.05% | color-bar "no signal" screen |
 
-After every run, `check_data_quality.py` re-tests 40 rules on all tables, from the image index to the dashboard data, and stops the pipeline if one fails (see [Automatic data quality checks](#automatic-data-quality-checks)).
+After every run, `check_data_quality.py` re-tests 43 rules on all tables, from the image index to the dashboard data, and stops the pipeline if one fails (see [Automatic data quality checks](#automatic-data-quality-checks)).
 
 ---
 
@@ -68,7 +68,7 @@ After every run, `check_data_quality.py` re-tests 40 rules on all tables, from t
 1. Among 8×8 pixel blocks that are perfectly uniform, the most common color is **pure mid-gray** (R=G=B, 127–132) covering more than 0.3% of the frame. Real frames' uniform blocks are white sky, not gray.
 2. The share of near-flat gray blocks is **more than 5× that camera's normal level** (its 90th percentile), so the rule adapts to each camera's view.
 
-Validation: all 36 flagged frames were checked by eye and all are glitches. Random samples of the other frames from cameras 169 and 206 are normal. An earlier version also flagged 3 real frames (cameras 413 and 1078). Tightening condition 1 to *pure* gray removed them.
+Validation: all 36 flagged frames were checked by Claude (a multimodal LLM) and all are glitches. Random samples of the other frames from cameras 169 and 206 are normal. An earlier version also flagged 3 real frames (cameras 413 and 1078). Tightening condition 1 to *pure* gray removed them.
 
 **Not caught:** one streaked frame on camera 630 (2026-08-27 16:20). It stays `ok`.
 
@@ -207,7 +207,7 @@ Dusk is kept separate because it is a mixed lighting period that overlaps the ev
 - `brightness`: mean grayscale value (0 = black, 255 = white). Used as a lighting and image-quality measure, not for day/night.
 - `contrast`: standard deviation of grayscale values (low = flat, foggy or washed out). Checking the lowest-contrast frames is how the `glitch` frames in step 2 were found.
 
-Extreme values were checked by eye: the darkest frame (29) is a real rainy night and the brightest (201) is real sun glare, so both stay `ok`.
+Extreme values were checked by Claude (a multimodal LLM): the darkest frame (29) is a real rainy night and the brightest (201) is real sun glare, so both stay `ok`.
 
 ---
 
@@ -235,7 +235,7 @@ Slots without a usable image (`missing`, `blank`, `glitch`, `test_pattern`) keep
 - When an earlier step or a scraped source changes and the pipeline is rerun, a later table can break quietly: rows lost in a join, a camera without weather, a dashboard file that is gone.
 
 **Method:**
-- After every run, 40 rules are tested on every table, from the raw image index to the dashboard data.
+- After every run, 43 rules are tested on every table, from the raw image index to the dashboard data.
 - Each result goes into a report. If any rule fails, the script exits with an error, so `run_pipeline.py` stops before anyone uses broken data.
 
 | area | what is checked (examples) |
@@ -243,9 +243,9 @@ Slots without a usable image (`missing`, `blank`, `glitch`, `test_pattern`) keep
 | images | every image indexed once (61,319 = `image_count` in `cctv_info.csv`); only known statuses; timestamps inside the week |
 | slot grid | exactly 100 × 630 = 63,000 slots, one per camera and slot; on the 10-minute grid from 06:10 to 21:00; no image more than 5 minutes from its slot; ≥ 95% usable |
 | cameras | the same 100 cameras as `cctv_info.csv`, all inside Bangkok, each with a district and a full Thai name; road missing only for intersections |
-| scraped data | 50 districts; places inside Bangkok; weather for all 168 hours at every camera, with plausible values; Traffy tickets unique and inside the week; reports outside Bangkok never matched to a camera; **no public holiday in 25-31 Aug** (from the scraped holiday calendar, so the weekday/weekend comparisons hold) |
+| scraped data | 50 districts; places inside Bangkok; weather for all 168 hours at every camera, with plausible values; Traffy tickets unique and inside the week; reports outside Bangkok never matched to a camera; road nodes inside Bangkok and every road edge complete; **no public holiday in 25-31 Aug** (from the scraped holiday calendar, so the weekday/weekend comparisons hold) |
 | analysis table | 63,000 rows (nothing lost in joins); status unchanged from the grid; counts on every usable slot and on no other; counts whole and ≥ 0; total = sum of classes; counts equal the model output; weather and camera attributes on every slot; no camera with > 30% empty frames |
-| analyses | every analysis wrote its `findings.json` |
+| analyses | every analysis wrote its `findings.json`; every camera within 60 m of a road and every busy episode classified by the network analysis; complaint density above 0 at every camera and adding up to the number of reports |
 | dashboard | `slots.parquet` equals the analysis table; traffic level 0-3 exactly where a smoothed count exists; 100 cameras with Thai names; every sample frame file exists; data < 200 MB |
 
 **What the checks found on the first run:**
@@ -255,7 +255,7 @@ Slots without a usable image (`missing`, `blank`, `glitch`, `test_pattern`) keep
   - The sample-frame rule read the wrong column.
 - The fourth was a real data issue: **one Traffy report lies outside Bangkok** (Pathum Thani). It is more than 500 m from every camera, so no analysis uses it, and the rule now confirms that.
 
-**Result:** 40 of 40 checks pass. The report is in `data/quality_report/quality_report.md`.
+**Result:** 43 of 43 checks pass. The report is in `data/quality_report/quality_report.md`.
 
 ---
 

@@ -1,0 +1,84 @@
+{
+  "cameras": 100,
+  "cameras_with_seg_road_ge_50_cells": 100,
+  "iou": {
+    "median": 0.7725,
+    "p10": 0.5284
+  },
+  "seg_missing_from_e09_median": 0.148,
+  "e09_outside_seg_median": 0.0915,
+  "agreement_with_claude_sample_check": {
+    "AUC seg_missing_from_e09, 'misses road' vs others": 0.892,
+    "AUC e09_outside_seg, 'spill' vs others": 0.68,
+    "median by verdict": {
+      "good": {
+        "iou": 0.843,
+        "seg_missing_from_e09": 0.076,
+        "e09_outside_seg": 0.09
+      },
+      "misses road": {
+        "iou": 0.621,
+        "seg_missing_from_e09": 0.3,
+        "e09_outside_seg": 0.079
+      },
+      "spill": {
+        "iou": 0.75,
+        "seg_missing_from_e09": 0.149,
+        "e09_outside_seg": 0.124
+      }
+    }
+  },
+  "within_camera_spearman_e09_vs_seg_occupancy_median": 0.985,
+  "across_cameras_spearman_pm_occupancy_e09_vs_seg": 0.945,
+  "across_cameras_spearman_pm_occupancy_seg_vs_pm_count": 0.645,
+  "fullest_pm_seg": [
+    {
+      "camera_id": 630,
+      "pm_occupancy_seg": 0.486,
+      "pm_occupancy_e09": 0.476,
+      "pm_count": 17.708
+    },
+    {
+      "camera_id": 112,
+      "pm_occupancy_seg": 0.474,
+      "pm_occupancy_e09": 0.473,
+      "pm_count": 39.708
+    },
+    {
+      "camera_id": 26,
+      "pm_occupancy_seg": 0.458,
+      "pm_occupancy_e09": 0.434,
+      "pm_count": 29.738
+    },
+    {
+      "camera_id": 1195,
+      "pm_occupancy_seg": 0.417,
+      "pm_occupancy_e09": 0.391,
+      "pm_count": 27.092
+    },
+    {
+      "camera_id": 123,
+      "pm_occupancy_seg": 0.403,
+      "pm_occupancy_e09": 0.408,
+      "pm_count": 14.892
+    },
+    {
+      "camera_id": 1103,
+      "pm_occupancy_seg": 0.402,
+      "pm_occupancy_e09": 0.382,
+      "pm_count": 22.123
+    },
+    {
+      "camera_id": 432,
+      "pm_occupancy_seg": 0.394,
+      "pm_occupancy_e09": 0.377,
+      "pm_count": 18.892
+    },
+    {
+      "camera_id": 125,
+      "pm_occupancy_seg": 0.392,
+      "pm_occupancy_e09": 0.383,
+      "pm_count": 20.231
+    }
+  ]
+}

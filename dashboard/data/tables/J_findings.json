@@ -1,0 +1,549 @@
+{
+  "reports": {
+    "jam": 370,
+    "flood": 198,
+    "other": 6675
+  },
+  "bandwidth_km": 1.0,
+  "cameras_used": 100,
+  "sites_used": 81,
+  "kde_integral_check": 1.002,
+  "spearman_site_level": {
+    "jam|busy_share|0.5km": {
+      "rho": -0.192,
+      "p": 0.0851,
+      "n": 81
+    },
+    "jam|busy_episodes|0.5km": {
+      "rho": -0.105,
+      "p": 0.3488,
+      "n": 81
+    },
+    "jam|pm_rel|0.5km": {
+      "rho": -0.196,
+      "p": 0.0795,
+      "n": 81
+    },
+    "jam|mean_count|0.5km": {
+      "rho": 0.263,
+      "p": 0.0176,
+      "n": 81
+    },
+    "jam_share|busy_share|0.5km": {
+      "rho": -0.13,
+      "p": 0.2456,
+      "n": 81
+    },
+    "jam_share|busy_episodes|0.5km": {
+      "rho": -0.087,
+      "p": 0.4424,
+      "n": 81
+    },
+    "jam_share|pm_rel|0.5km": {
+      "rho": -0.032,
+      "p": 0.7794,
+      "n": 81
+    },
+    "jam_share|mean_count|0.5km": {
+      "rho": 0.212,
+      "p": 0.0568,
+      "n": 81
+    },
+    "flood|busy_share|0.5km": {
+      "rho": -0.176,
+      "p": 0.116,
+      "n": 81
+    },
+    "flood|busy_episodes|0.5km": {
+      "rho": -0.183,
+      "p": 0.1018,
+      "n": 81
+    },
+    "flood|pm_rel|0.5km": {
+      "rho": -0.191,
+      "p": 0.0884,
+      "n": 81
+    },
+    "flood|mean_count|0.5km": {
+      "rho": -0.12,
+      "p": 0.2868,
+      "n": 81
+    },
+    "other|busy_share|0.5km": {
+      "rho": -0.161,
+      "p": 0.1499,
+      "n": 81
+    },
+    "other|busy_episodes|0.5km": {
+      "rho": -0.094,
+      "p": 0.4025,
+      "n": 81
+    },
+    "other|pm_rel|0.5km": {
+      "rho": -0.241,
+      "p": 0.0303,
+      "n": 81
+    },
+    "other|mean_count|0.5km": {
+      "rho": 0.096,
+      "p": 0.3956,
+      "n": 81
+    },
+    "jam|busy_share|1km": {
+      "rho": -0.161,
+      "p": 0.1509,
+      "n": 81
+    },
+    "jam|busy_episodes|1km": {
+      "rho": -0.054,
+      "p": 0.6316,
+      "n": 81
+    },
+    "jam|pm_rel|1km": {
+      "rho": -0.177,
+      "p": 0.1131,
+      "n": 81
+    },
+    "jam|mean_count|1km": {
+      "rho": 0.22,
+      "p": 0.0486,
+      "n": 81
+    },
+    "jam_share|busy_share|1km": {
+      "rho": -0.132,
+      "p": 0.2411,
+      "n": 81
+    },
+    "jam_share|busy_episodes|1km": {
+      "rho": -0.079,
+      "p": 0.4808,
+      "n": 81
+    },
+    "jam_share|pm_rel|1km": {
+      "rho": 0.029,
+      "p": 0.7946,
+      "n": 81
+    },
+    "jam_share|mean_count|1km": {
+      "rho": 0.279,
+      "p": 0.0116,
+      "n": 81
+    },
+    "flood|busy_share|1km": {
+      "rho": -0.145,
+      "p": 0.1974,
+      "n": 81
+    },
+    "flood|busy_episodes|1km": {
+      "rho": -0.116,
+      "p": 0.3038,
+      "n": 81
+    },
+    "flood|pm_rel|1km": {
+      "rho": -0.268,
+      "p": 0.0156,
+      "n": 81
+    },
+    "flood|mean_count|1km": {
+      "rho": 0.029,
+      "p": 0.7967,
+      "n": 81
+    },
+    "other|busy_share|1km": {
+      "rho": -0.115,
+      "p": 0.3083,
+      "n": 81
+    },
+    "other|busy_episodes|1km": {
+      "rho": -0.031,
+      "p": 0.7829,
+      "n": 81
+    },
+    "other|pm_rel|1km": {
+      "rho": -0.299,
+      "p": 0.0067,
+      "n": 81
+    },
+    "other|mean_count|1km": {
+      "rho": 0.048,
+      "p": 0.6718,
+      "n": 81
+    },
+    "jam|busy_share|2km": {
+      "rho": -0.091,
+      "p": 0.4191,
+      "n": 81
+    },
+    "jam|busy_episodes|2km": {
+      "rho": -0.01,
+      "p": 0.9326,
+      "n": 81
+    },
+    "jam|pm_rel|2km": {
+      "rho": -0.09,
+      "p": 0.4217,
+      "n": 81
+    },
+    "jam|mean_count|2km": {
+      "rho": 0.122,
+      "p": 0.2776,
+      "n": 81
+    },
+    "jam_share|busy_share|2km": {
+      "rho": 0.03,
+      "p": 0.793,
+      "n": 81
+    },
+    "jam_share|busy_episodes|2km": {
+      "rho": 0.054,
+      "p": 0.6345,
+      "n": 81
+    },
+    "jam_share|pm_rel|2km": {
+      "rho": 0.186,
+      "p": 0.0968,
+      "n": 81
+    },
+    "jam_share|mean_count|2km": {
+      "rho": 0.175,
+      "p": 0.1188,
+      "n": 81
+    },
+    "flood|busy_share|2km": {
+      "rho": -0.143,
+      "p": 0.2014,
+      "n": 81
+    },
+    "flood|busy_episodes|2km": {
+      "rho": -0.044,
+      "p": 0.6963,
+      "n": 81
+    },
+    "flood|pm_rel|2km": {
+      "rho": -0.276,
+      "p": 0.0125,
+      "n": 81
+    },
+    "flood|mean_count|2km": {
+      "rho": 0.112,
+      "p": 0.319,
+      "n": 81
+    },
+    "other|busy_share|2km": {
+      "rho": -0.111,
+      "p": 0.3236,
+      "n": 81
+    },
+    "other|busy_episodes|2km": {
+      "rho": 0.002,
+      "p": 0.9833,
+      "n": 81
+    },
+    "other|pm_rel|2km": {
+      "rho": -0.265,
+      "p": 0.0169,
+      "n": 81
+    },
+    "other|mean_count|2km": {
+      "rho": 0.001,
+      "p": 0.9962,
+      "n": 81
+    }
+  },
+  "site_groups": {
+    "other": 53,
+    "complaints, camera normal": 12,
+    "busy, few complaints": 12,
+    "both high": 4
+  },
+  "busy, few complaints": [
+    {
+      "site_id": 10,
+      "location_en": "Chan-Sathu Pradit Intersection",
+      "road": NaN,
+      "busy_share": 0.0107,
+      "busy_episodes": 1,
+      "jam_1km": 0.5683
+    },
+    {
+      "site_id": 80,
+      "location_en": "On Nut Road",
+      "road": "On Nut Road",
+      "busy_share": 0.0122,
+      "busy_episodes": 2,
+      "jam_1km": 0.1507
+    },
+    {
+      "site_id": 43,
+      "location_en": "Aoo Tong Nok Intersection",
+      "road": NaN,
+      "busy_share": 0.0123,
+      "busy_episodes": 2,
+      "jam_1km": 0.3454
+    },
+    {
+      "site_id": 16,
+      "location_en": "Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road",
+      "road": "Lat Phrao Road",
+      "busy_share": 0.0132,
+      "busy_episodes": 4,
+      "jam_1km": 0.3933
+    },
+    {
+      "site_id": 71,
+      "location_en": "Footbridge near Soi Phahon Yothin 18/2 on Phahon Yothin Road",
+      "road": "Phahon Yothin Road",
+      "busy_share": 0.0138,
+      "busy_episodes": 2,
+      "jam_1km": 0.5388
+    },
+    {
+      "site_id": 21,
+      "location_en": "Footbridge in front of Wat Sao Hin Near Soi Wong Sawang 3 on Wong Sawang Road",
+      "road": "Wong Sawang Road",
+      "busy_share": 0.0169,
+      "busy_episodes": 2,
+      "jam_1km": 0.2804
+    },
+    {
+      "site_id": 37,
+      "location_en": "Opposite Chitralada Palace on Rama 5 Road",
+      "road": "Rama 5 Road",
+      "busy_share": 0.0186,
+      "busy_episodes": 5,
+      "jam_1km": 0.3724
+    },
+    {
+      "site_id": 33,
+      "location_en": "Footbridge near Soi Ratchadaphisek 14 on Ratchadaphisek Road",
+      "road": "Ratchadaphisek Road",
+      "busy_share": 0.0194,
+      "busy_episodes": 2,
+      "jam_1km": 0.4657
+    },
+    {
+      "site_id": 23,
+      "location_en": "Footbridge in front of Chatuchak Park on Phahon Yothin Road",
+      "road": "Phahon Yothin Road",
+      "busy_share": 0.0225,
+      "busy_episodes": 7,
+      "jam_1km": 0.5951
+    },
+    {
+      "site_id": 29,
+      "location_en": "Footbridge near Soi Narathiwas 20 on Narathiwas Road",
+      "road": "Narathiwas Road",
+      "busy_share": 0.0297,
+      "busy_episodes": 4,
+      "jam_1km": 0.6571
+    },
+    {
+      "site_id": 34,
+      "location_en": "Footbridge near The Criminal Court on Ratchadaphisek Road",
+      "road": "Ratchadaphisek Road",
+      "busy_share": 0.0362,
+      "busy_episodes": 9,
+      "jam_1km": 0.3175
+    },
+    {
+      "site_id": 56,
+      "location_en": "Vajira Intersection",
+      "road": NaN,
+      "busy_share": 0.055,
+      "busy_episodes": 7,
+      "jam_1km": 0.2522
+    }
+  ],
+  "complaints, camera normal": [
+    {
+      "site_id": 27,
+      "location_en": "Footbridge near Entrance to Soi Convent on South Sathorn Road",
+      "road": "South Sathorn Road",
+      "busy_share": 0.0034,
+      "busy_episodes": 1,
+      "jam_1km": 2.6665
+    },
+    {
+      "site_id": 62,
+      "location_en": "Silom-Naradhiwas Intersection",
+      "road": NaN,
+      "busy_share": 0.0027,
+      "busy_episodes": 1,
+      "jam_1km": 2.8594
+    },
+    {
+      "site_id": 52,
+      "location_en": "Mit Samphan Intersection",
+      "road": NaN,
+      "busy_share": 0.0018,
+      "busy_episodes": 0,
+      "jam_1km": 2.235
+    },
+    {
+      "site_id": 54,
+      "location_en": "Lang Suan Intersection",
+      "road": NaN,
+      "busy_share": 0.0018,
+      "busy_episodes": 0,
+      "jam_1km": 2.3133
+    },
+    {
+      "site_id": 60,
+      "location_en": "Ban Khaek Intersection",
+      "road": NaN,
+      "busy_share": 0.0018,
+      "busy_episodes": 0,
+      "jam_1km": 1.2516
+    },
+    {
+      "site_id": 42,
+      "location_en": "Footbridge near Soi Rang Nam on Phayathai Road",
+      "road": "Phayathai Road",
+      "busy_share": 0.0018,
+      "busy_episodes": 0,
+      "jam_1km": 2.0251
+    },
+    {
+      "site_id": 1,
+      "location_en": "Traffic Lights near Soi Rajavithi 6 on Rajavithi Road",
+      "road": "Rajavithi Road",
+      "busy_share": 0.0,
+      "busy_episodes": 0,
+      "jam_1km": 2.3222
+    },
+    {
+      "site_id": 30,
+      "location_en": "Footbridge near Soi Ratchadaphisek 3 on Ratchadaphisek Road",
+      "road": "Ratchadaphisek Road",
+      "busy_share": 0.0,
+      "busy_episodes": 0,
+      "jam_1km": 2.2381
+    },
+    {
+      "site_id": 39,
+      "location_en": "Footbridge near Soi Phetchaburi 38 on Phetchaburi Road",
+      "road": "Phetchaburi Road",
+      "busy_share": 0.0,
+      "busy_episodes": 0,
+      "jam_1km": 1.932
+    },
+    {
+      "site_id": 41,
+      "location_en": "Footbridge near Soi Phetchaburi 27 on Phetchaburi Road",
+      "road": "Phetchaburi Road",
+      "busy_share": 0.0,
+      "busy_episodes": 0,
+      "jam_1km": 2.3006
+    },
+    {
+      "site_id": 61,
+      "location_en": "Surasak Intersection",
+      "road": NaN,
+      "busy_share": 0.0,
+      "busy_episodes": 0,
+      "jam_1km": 1.7476
+    },
+    {
+      "site_id": 70,
+      "location_en": "In front of Sai Panya School, Krung Kasem Road",
+      "road": "Krung Kasem Road",
+      "busy_share": 0.0,
+      "busy_episodes": 0,
+      "jam_1km": 1.3684
+    }
+  ],
+  "both high": [
+    {
+      "site_id": 40,
+      "location_en": "Footbridge near Dishongsaram Temple on Phetchaburi Road",
+      "road": "Phetchaburi Road",
+      "busy_share": 0.0172,
+      "busy_episodes": 3,
+      "jam_1km": 2.4517
+    },
+    {
+      "site_id": 38,
+      "location_en": "Footbridge near Triamudomsuksa School on Phayathai Road",
+      "road": "Phayathai Road",
+      "busy_share": 0.0191,
+      "busy_episodes": 2,
+      "jam_1km": 2.266
+    },
+    {
+      "site_id": 63,
+      "location_en": "Henri Dunant Intersection",
+      "road": NaN,
+      "busy_share": 0.0265,
+      "busy_episodes": 4,
+      "jam_1km": 3.0876
+    },
+    {
+      "site_id": 9,
+      "location_en": "Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road",
+      "road": "Ratchaprarop Road",
+      "busy_share": 0.0277,
+      "busy_episodes": 4,
+      "jam_1km": 2.4396
+    }
+  ],
+  "jam_density_range_per_km2": [
+    0.03,
+    3.46
+  ],
+  "jam_reports_within_1km_of_a_camera": 0.341,
+  "top_jam_hotspot_sites": [
+    {
+      "site_id": 67,
+      "location_en": "Ramkhamhaeng-Rama 9 Intersection",
+      "road": NaN,
+      "busy_share": 0.0036,
+      "busy_episodes": 1,
+      "jam_1km": 3.4605
+    },
+    {
+      "site_id": 63,
+      "location_en": "Henri Dunant Intersection",
+      "road": NaN,
+      "busy_share": 0.0265,
+      "busy_episodes": 4,
+      "jam_1km": 3.0876
+    },
+    {
+      "site_id": 51,
+      "location_en": "Sam Yan Intersection",
+      "road": NaN,
+      "busy_share": 0.0036,
+      "busy_episodes": 1,
+      "jam_1km": 2.9093
+    },
+    {
+      "site_id": 62,
+      "location_en": "Silom-Naradhiwas Intersection",
+      "road": NaN,
+      "busy_share": 0.0027,
+      "busy_episodes": 1,
+      "jam_1km": 2.8594
+    },
+    {
+      "site_id": 27,
+      "location_en": "Footbridge near Entrance to Soi Convent on South Sathorn Road",
+      "road": "South Sathorn Road",
+      "busy_share": 0.0034,
+      "busy_episodes": 1,
+      "jam_1km": 2.6665
+    }
+  ],
+  "jam_topics": {
+    "reports": 370,
+    "unique_texts": 316,
+    "by_topic": {
+      "parking": 115,
+      "signal": 56,
+      "works": 27,
+      "rules": 15,
+      "vendors": 25,
+      "transit": 27,
+      "none": 171
+    }
+  }
+}

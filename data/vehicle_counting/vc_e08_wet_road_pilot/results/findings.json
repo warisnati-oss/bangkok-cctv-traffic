@@ -1,0 +1,41 @@
+{
+  "model": "google/siglip2-so400m-patch16-384",
+  "prompts": {
+    "wet": [
+      "a CCTV photo of a wet road after rain",
+      "a traffic camera image of a rain-soaked street with puddles",
+      "a wet asphalt road reflecting lights",
+      "a street in the rain"
+    ],
+    "dry": [
+      "a CCTV photo of a dry road",
+      "a traffic camera image of a dry street",
+      "a dry asphalt road at night under street lights",
+      "a street on a dry day"
+    ]
+  },
+  "by_group": {
+    "dry day": {
+      "frames": 50,
+      "share_wet": 0.14,
+      "median_score": -1.1710000038146973
+    },
+    "dry night": {
+      "frames": 50,
+      "share_wet": 0.46,
+      "median_score": -0.11699999868869781
+    },
+    "rain day": {
+      "frames": 50,
+      "share_wet": 0.3,
+      "median_score": -0.8700000047683716
+    },
+    "light-rain day": {
+      "frames": 50,
+      "share_wet": 0.3,
+      "median_score": -0.5329999923706055
+    }
+  },
+  "auc_rain_day_vs_dry_day": 0.596,
+  "auc_rain_day_vs_dry_night": 0.39
+}

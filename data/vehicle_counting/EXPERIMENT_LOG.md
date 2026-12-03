@@ -237,3 +237,31 @@ Test cameras only (40 frames): student 0.890 / teacher 0.890 of GDINO boxes foun
 - weekday curve correlation with 0.40: 0.9989 / 1 / 0.9996
 
 **Findings:** the counts are a consistent undercount ("vehicles the model can see", ~1 in 5 missed) with almost no false alarms. Patterns and headline findings do not depend on the count threshold. The day-vs-night comparison is the one the undercount biases; this is noted in VEHICLE_COUNTING.md, ANALYSIS.md and INSIGHTS.md.
+
+## vc_e08_wet_road_pilot (2026-12-01)
+**Goal:** zero-shot wet/dry road from the frame (SigLIP 2 so400m-patch16-384, 4 wet + 4 dry prompts, score = wet - dry mean logit, wet if > 0), no labels.
+**Set:** 200 frames, 4 groups of 50 set by the weather model (dry day, dry night, rain day >= 2.5 mm, light-rain day), one frame per camera per group.
+**Result:** called wet 14% / 46% / 30% / 30%; AUC rain day vs dry day 0.60. Sample check by Claude (multimodal LLM, not ground truth): most "rain day" frames look dry, so the weather labels are often wrong at the camera; the top scores look wet, the low scores dry; night top scores show shiny roads (glare or missed rain, cannot tell). Not used; details in `document/pipeline_info/IMAGE_FEATURES.md`.
+
+## vc_e09_occupancy (2026-12-01)
+**Goal:** share of the road area covered by vehicles, from vc_e06 boxes (score >= 0.40), no labels.
+**Method:** 64 x 36 grid; footprint = lower half of each box; road area = cells covered in >= 5% of daytime frames.
+**Result:** road area for all 100 cameras (median 43% of the frame); stable across the week (IoU median 0.84); follows the count within a camera (Spearman median 0.79), no saturation; across cameras evening occupancy vs count Spearman 0.64. Sample check by Claude of 12 overlays: follows the carriageway in all 12, small spill in 3. Later check of all 100 (results/claude_sample_check.csv): good 52, leaves out visible road 31, spills 17 -> vc_e12. Used in analysis K with the vc_e12 road area.
+
+## vc_e10_wet_road_relative (2026-12-01)
+**Goal:** fix vc_e08's false wet calls. Variants: road only (grey outside the vc_e09 road area) and score relative to the camera's own baseline (25th percentile of 10 day / 6 night random frames).
+**Added weak label:** 104 daytime frames within 1 km of a Traffy flooding report (-2 h to +30 min).
+**Result:** relative score fixes night glare (dry night called wet 46% -> 2%); road only does not help. Cut 1.0 -> 2.5 after a sample check by Claude (multimodal LLM, not ground truth): 8 of 36 frames at 1.0-2.3 look wet, 36 of 40 at >= 2.5. AUCs vs weak labels stay 0.55-0.64 because most "rain"/"flood report" frames have dry roads.
+
+## vc_e11_wet_road_hourly (2026-12-01)
+**Goal:** wet/dry for one frame per camera per hour (10,090 frames), vc_e10 setting.
+**Result:** 13% wet; weather-model "no rain" hours 2.5% wet; wet days Sat 29-Mon 31 (25-31%) vs 0.5-4% Tue-Fri; storms city-wide in the afternoons. Used in analysis D: wet road -7.3% vehicles (CI -9.5 to -4.8), but the count model misses ~5 points more vehicles in rain (vc_e07), so not a clean traffic effect.
+
+## vc_e12_road_segmentation (2026-12-01)
+**Goal:** check the vc_e09 road area with an independent one. Mask2Former Swin-L (Mapillary Vistas), zero-shot, 3 quiet daytime frames per camera on 3 days (emptiest 5% skipped: the first run picked broken frames at 3 cameras), road + lane markings + crosswalk + vehicles, majority of 3 on the 64 x 36 grid.
+**Result:** IoU with vc_e09 median 0.77; the model finds 15% more road (median), mostly lanes with few detected vehicles. Agrees with the Claude sample check of vc_e09 (AUC 0.89 for "leaves out road", 0.68 for "spill"). Occupancy changes little (within camera 0.985, evening ranking 0.95). Errors in a sample check of 15 overlays: 3 (camera housing, flyover deck, a night frame). Used as the road area of analysis K.
+
+## vc_e13_occupancy_levels (2026-12-02)
+**Goal:** one city-wide set of traffic levels from smoothed occupancy (30 min), replacing the per-camera percentile levels on the dashboard.
+**Compared:** A mean -0.5/+0.5/+1.5 SD (10/21/31%), B city 33/80/95th percentiles (9/23/38%), C from a sample check of frames by Claude (15/25/35%; ~40% = queues in nearly every lane, >= 50% often a large vehicle at the camera).
+**Best was B** (very-busy cut agrees with C and the frames; old shares of time 33/47/15/5%), **but not used:** it changes what "busy" means vs the per-camera levels (no cut set reproduces them, best agreement 54%); per-camera occupancy levels match the count-based ones within one level 98% of the time, so the dashboard keeps the count-based levels. 40 cameras never reach very busy (wide roads); 7 are very busy > 30% of the time, a sample check by Claude found real queues at 6, camera 123 zoomed in (runs high).

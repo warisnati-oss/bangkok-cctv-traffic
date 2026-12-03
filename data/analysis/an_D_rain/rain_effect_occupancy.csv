@@ -1,0 +1,7 @@
+sample,rain_level,n_slots,effect_pct,ci_lo,ci_hi
+all hours,light,37035,-0.0,-1.2,1.1
+all hours,moderate,2867,1.5,-0.8,4.1
+all hours,heavy,126,8.3,-1.3,17.2
+daytime 06:10-18:30,light,31976,1.7,0.3,3.0
+daytime 06:10-18:30,moderate,2867,2.2,-0.2,5.0
+daytime 06:10-18:30,heavy,126,9.1,-0.5,18.2

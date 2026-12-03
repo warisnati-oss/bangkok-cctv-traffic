@@ -1,0 +1,56 @@
+{
+  "frames": {
+    "flood report": 104,
+    "dry day": 50,
+    "dry night": 50,
+    "rain day": 50,
+    "light-rain day": 50
+  },
+  "wet_at_relative": 2.5,
+  "comparison": [
+    {
+      "variant": "full image, cut at 0 (vc_e08)",
+      "wet % dry day": 14.0,
+      "wet % dry night": 46.0,
+      "wet % light-rain day": 30.0,
+      "wet % rain day": 30.0,
+      "wet % flood report": 27.0,
+      "AUC flood vs dry day": 0.58,
+      "AUC rain vs dry day": 0.596,
+      "AUC dry night vs dry day": 0.742
+    },
+    {
+      "variant": "road only, cut at 0",
+      "wet % dry day": 16.0,
+      "wet % dry night": 50.0,
+      "wet % light-rain day": 32.0,
+      "wet % rain day": 22.0,
+      "wet % flood report": 24.0,
+      "AUC flood vs dry day": 0.525,
+      "AUC rain vs dry day": 0.578,
+      "AUC dry night vs dry day": 0.78
+    },
+    {
+      "variant": "full image, vs own camera",
+      "wet % dry day": 2.0,
+      "wet % dry night": 2.0,
+      "wet % light-rain day": 20.0,
+      "wet % rain day": 18.0,
+      "wet % flood report": 16.0,
+      "AUC flood vs dry day": 0.594,
+      "AUC rain vs dry day": 0.638,
+      "AUC dry night vs dry day": 0.408
+    },
+    {
+      "variant": "road only, vs own camera",
+      "wet % dry day": 2.0,
+      "wet % dry night": 0.0,
+      "wet % light-rain day": 20.0,
+      "wet % rain day": 12.0,
+      "wet % flood report": 15.0,
+      "AUC flood vs dry day": 0.545,
+      "AUC rain vs dry day": 0.608,
+      "AUC dry night vs dry day": 0.449
+    }
+  ]
+}

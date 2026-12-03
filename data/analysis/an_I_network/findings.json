@@ -1,0 +1,181 @@
+{
+  "road_graph": {
+    "nodes": 57524,
+    "edges": 60164,
+    "km": 2006
+  },
+  "snap": {
+    "median_m": 5.8,
+    "max_m": 45.6,
+    "road_name_matched": 57,
+    "cameras_with_road_name": 57
+  },
+  "neighbours": {
+    "pairs_within_road_m": {
+      "500": 22,
+      "1000": 83,
+      "1500": 185,
+      "3000": 586
+    },
+    "cameras_with_road_neighbour": 89,
+    "same_site_pairs": 21,
+    "near_by_line_but_over_3km_by_road": 0
+  },
+  "spread_by_distance": [
+    {
+      "group": "same site",
+      "episodes_with_such_camera": 34,
+      "camera_windows": 36,
+      "share_also_busy": 0.111,
+      "chance_share": 0.03,
+      "times_chance": 3.7,
+      "p_value": 0.013
+    },
+    {
+      "group": "0-500 m",
+      "episodes_with_such_camera": 25,
+      "camera_windows": 33,
+      "share_also_busy": 0.121,
+      "chance_share": 0.017,
+      "times_chance": 7.3,
+      "p_value": 0.006
+    },
+    {
+      "group": "500-1000 m",
+      "episodes_with_such_camera": 69,
+      "camera_windows": 124,
+      "share_also_busy": 0.032,
+      "chance_share": 0.021,
+      "times_chance": 1.6,
+      "p_value": 0.2418
+    },
+    {
+      "group": "1000-1500 m",
+      "episodes_with_such_camera": 77,
+      "camera_windows": 218,
+      "share_also_busy": 0.023,
+      "chance_share": 0.018,
+      "times_chance": 1.2,
+      "p_value": 0.3387
+    },
+    {
+      "group": "1500-3000 m",
+      "episodes_with_such_camera": 98,
+      "camera_windows": 857,
+      "share_also_busy": 0.047,
+      "chance_share": 0.021,
+      "times_chance": 2.2,
+      "p_value": 0.001
+    },
+    {
+      "group": "far (> 5 km straight)",
+      "episodes_with_such_camera": 103,
+      "camera_windows": 6313,
+      "share_also_busy": 0.033,
+      "chance_share": 0.023,
+      "times_chance": 1.4,
+      "p_value": 0.001
+    }
+  ],
+  "episode_spread": {
+    "local": 77,
+    "no neighbour with images": 13,
+    "spread": 13
+  },
+  "betweenness_vs_busy_episodes": {
+    "spearman": -0.027,
+    "p_value": 0.7899
+  },
+  "top_betweenness": [
+    {
+      "camera_id": "913",
+      "location_en": "S.A.B. Intersection",
+      "betweenness": "0.1162",
+      "busy_episodes": "2"
+    },
+    {
+      "camera_id": "251",
+      "location_en": "Footbridge near Dishongsaram Temple on Phetchaburi Road",
+      "betweenness": "0.0799",
+      "busy_episodes": "3"
+    },
+    {
+      "camera_id": "595",
+      "location_en": "Ban Khaek Intersection",
+      "betweenness": "0.0725",
+      "busy_episodes": "0"
+    },
+    {
+      "camera_id": "1589",
+      "location_en": "Maen Si Intersection",
+      "betweenness": "0.0657",
+      "busy_episodes": "0"
+    },
+    {
+      "camera_id": "32",
+      "location_en": "Bang Yi Rue Intersection on Thoet Thai Road",
+      "betweenness": "0.0598",
+      "busy_episodes": "1"
+    },
+    {
+      "camera_id": "277",
+      "location_en": "Footbridge near Soi Rang Nam on Phayathai Road",
+      "betweenness": "0.0584",
+      "busy_episodes": "0"
+    },
+    {
+      "camera_id": "1028",
+      "location_en": "Saphan Daeng Intersection",
+      "betweenness": "0.0569",
+      "busy_episodes": "1"
+    },
+    {
+      "camera_id": "18",
+      "location_en": "Saphan Daeng Intersection",
+      "betweenness": "0.0569",
+      "busy_episodes": "0"
+    },
+    {
+      "camera_id": "11",
+      "location_en": "Traffic Lights near Soi Rajavithi 6 on Rajavithi Road",
+      "betweenness": "0.0567",
+      "busy_episodes": "0"
+    },
+    {
+      "camera_id": "1112",
+      "location_en": "Sutthisan Intersection",
+      "betweenness": "0.0532",
+      "busy_episodes": "0"
+    }
+  ],
+  "residual_correlation": {
+    "median_r": 0.062,
+    "by_line_distance": {
+      "0-0.5 km": 0.151,
+      "0.5-1 km": 0.096,
+      "1-2 km": 0.068,
+      "2-5 km": 0.064,
+      "5-10 km": 0.057,
+      "10-30 km": 0.062
+    }
+  },
+  "mantel_distance_vs_r": {
+    "spearman": -0.041,
+    "p_value": 0.096
+  },
+  "correlation_graph": {
+    "edge_threshold_r": 0.231,
+    "edges": 250,
+    "isolated_cameras": 22,
+    "communities_3plus": 7,
+    "cameras_in_them": 78,
+    "ari_vs_district": 0.041,
+    "ari_vs_clusters_C": 0.047,
+    "mean_km_within_community": 6.1,
+    "mean_km_all_pairs": 6.7,
+    "clustering": 0.248,
+    "clustering_random": 0.051,
+    "path_length_lcc": 2.93,
+    "path_length_random": 2.99
+  }
+}

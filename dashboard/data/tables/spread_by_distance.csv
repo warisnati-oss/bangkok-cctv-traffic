@@ -1,0 +1,7 @@
+group,episodes_with_such_camera,camera_windows,share_also_busy,chance_share,times_chance,p_value
+same site,34,36,0.111,0.03,3.7,0.013
+0-500 m,25,33,0.121,0.017,7.3,0.006
+500-1000 m,69,124,0.032,0.021,1.6,0.2418
+1000-1500 m,77,218,0.023,0.018,1.2,0.3387
+1500-3000 m,98,857,0.047,0.021,2.2,0.001
+far (> 5 km straight),103,6313,0.033,0.023,1.4,0.001

@@ -18,8 +18,9 @@ Each group must collect additional data via web scraping or APIs. This is a sepa
 | 3 | Transit stations and points of interest (OpenStreetMap, Overpass API) | API | **Done** | Nearest rail station and nearby schools, malls etc. per camera |
 | 4 | Thai public holidays and observances (Google public calendar, iCalendar file) | File download + parsing | **Done** | Confirms the study week has no holidays (tested automatically on every pipeline run) |
 | 5 | Citizen reports (Traffy Fondue public API) | API | **Done** | Flooding and traffic-jam reports by time and location |
+| 6 | Main road network (OpenStreetMap, Overpass API) | API | **Done** | Road graph between cameras: which cameras are neighbours by road (analysis I) |
 
-Count toward the requirement: **5 datasets from 4 different providers** (OpenStreetMap, Open-Meteo, Google Calendar, Traffy Fondue). The requirement is 3. Sources 1 and 3 both come from OpenStreetMap; even counting them as one, there are 4 sources.
+Count toward the requirement: **6 datasets from 4 different providers** (OpenStreetMap, Open-Meteo, Google Calendar, Traffy Fondue). The requirement is 3. Sources 1, 3 and 6 all come from OpenStreetMap; even counting them as one, there are 4 sources.
 
 ---
 
@@ -314,8 +315,37 @@ One report lies outside Bangkok (Pathum Thani, 14.06 N 100.14 E). It is far from
 
 ---
 
+## Source 6: Main Road Network (OpenStreetMap)
+
+### What and why
+The roads between the cameras, so that "nearby" can mean **near by road** rather than in a straight line (two cameras 300 m apart may be on different roads). Used by analysis I (`ANALYSIS.md`) to test whether unusual congestion spreads to neighbouring cameras.
+
+### Source
+Same provider and endpoints as source 1 (Overpass API, ODbL 1.0). Query: every way with `highway` = motorway, trunk, primary, secondary, tertiary or their `_link` ramps inside the cameras' bounding box plus 2 km (13.68-13.84 N, 100.37-100.65 E); `out body; >; out skel qt;` returns the ways and their nodes.
+
+### Processing
+Each way is split into node-to-node edges with their length (haversine). `oneway`, `bridge`, `layer`, names (Thai and English) and `ref` are kept; ways tagged `oneway=-1` are reversed. Analysis I leaves motorways out (BMA cameras film the street below) and keeps the largest connected part.
+
+### Validation
+| Check | Result |
+|---|---|
+| Size | 10,956 roads, 66,630 edges, 2,358 km (surface roads used by analysis I: 2,006 km) |
+| Cameras on a road | every camera within 46 m of a road node (median 6 m) |
+| Road names | the snapped road matches the road in the camera's location for all 57 cameras that name one (after spelling aliases such as Rajavithi = Ratchawithi) |
+| Every run | quality check: nodes inside Bangkok, every edge has both ends and a positive length |
+
+### Files
+| File | Content |
+|---|---|
+| `src/scrape/scrape_roads.py` | Scraper |
+| `data/external/raw/osm_roads.json` | Raw Overpass response (9 MB) |
+| `data/external/osm_road_nodes.parquet` | node_id, latitude, longitude |
+| `data/external/osm_road_edges.parquet` | u, v, length_m, way_id, highway, name, name_en, ref, oneway, bridge, layer |
+
+---
+
 ## Rerunning all scrapers
-From the `ai-project` folder, in this order (sources 2 and 5 need `cameras_clean` from step 5; step 5 needs sources 1 and 3):
+From the `ai-project` folder, in this order (sources 2, 5 and 6 need `cameras_clean` from step 5; step 5 needs sources 1 and 3):
 ```bash
 P=myenv-macos/bin/python
 $P dsde_project/src/scrape/scrape_districts.py
@@ -324,4 +354,5 @@ $P dsde_project/src/scrape/scrape_holidays.py
 $P dsde_project/src/step5_clean_cameras.py
 $P dsde_project/src/scrape/scrape_weather.py
 $P dsde_project/src/scrape/scrape_traffy.py
+$P dsde_project/src/scrape/scrape_roads.py
 ```

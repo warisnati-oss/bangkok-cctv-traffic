@@ -15,12 +15,12 @@ Model training (vc_e01-vc_e05) is not part of this run: those are experiments, s
 
 Stages, inputs and outputs:
     step1-step4   dataset/ images + cctv_info.csv -> image index, invalid-frame flags, 10-minute slot grid
-    scrape_*      OpenStreetMap districts and places, Open-Meteo weather, Thai holidays, Traffy Fondue reports
+    scrape_*      OpenStreetMap districts and places, Open-Meteo weather, Thai holidays, Traffy Fondue reports, OSM roads
     step5         camera table: fixes, district, nearest places (needs districts + places)
     step6-step7   per-slot image features, weather join
     vc_e06        vehicle counts per frame (optional, --count)
     step8         join counts -> data/processed/slot_analysis.parquet (the analysis table)
-    an_A-an_H     analyses -> data/analysis/
+    an_A-an_K     analyses -> data/analysis/ (an_K reads the saved road areas of vc_e12)
     dashboard     pack dashboard/data/ for the Streamlit app
     checks        data quality checks on every table -> data/quality_report/ (the run fails if one fails)
 """
@@ -45,6 +45,7 @@ STAGES = [
     ("step5", "step5_clean_cameras.py", "clean"),
     ("scrape_weather", "scrape/scrape_weather.py", "scrape"),
     ("scrape_traffy", "scrape/scrape_traffy.py", "scrape"),
+    ("scrape_roads", "scrape/scrape_roads.py", "scrape"),
     ("scrape_holidays", "scrape/scrape_holidays.py", "scrape"),
     ("step6", "step6_basic_features.py", "clean"),
     ("step7", "step7_join_weather.py", "clean"),
@@ -57,6 +58,9 @@ STAGES = [
     ("an_E", "analysis/an_E_mix.py", "analysis"),
     ("an_F", "analysis/an_F_context.py", "analysis"),
     ("an_H", "analysis/an_H_anomaly.py", "analysis"),
+    ("an_I", "analysis/an_I_network.py", "analysis"),
+    ("an_J", "analysis/an_J_complaints.py", "analysis"),
+    ("an_K", "analysis/an_K_occupancy.py", "analysis"),
     ("dashboard", "dashboard/build_dashboard_data.py", "dashboard"),
     ("checks", "check_data_quality.py", "checks"),
 ]

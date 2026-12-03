@@ -27,7 +27,7 @@ N_CAMERAS, SLOTS_PER_CAMERA = 100, 630  # 7 days x 90 ten-minute slots (06:10-21
 STATUSES = {"ok", "missing", "blank", "glitch", "test_pattern"}
 CLASSES = ["car", "motorcycle", "bus", "truck"]
 BANGKOK = dict(lat=(13.45, 14.0), lon=(100.3, 100.95))
-ANALYSES = ["an_A_temporal", "an_B_spatial", "an_C_clusters", "an_D_rain", "an_E_mix", "an_F_context", "an_H_anomaly"]
+ANALYSES = ["an_A_temporal", "an_B_spatial", "an_C_clusters", "an_D_rain", "an_E_mix", "an_F_context", "an_H_anomaly", "an_I_network", "an_J_complaints", "an_K_occupancy"]
 
 results = []
 
@@ -86,6 +86,11 @@ def main():
     check("scraped", "OpenStreetMap: all 50 Bangkok districts", len(geo["features"]) == 50, len(geo["features"]))
     poi = pd.read_parquet(EXTERNAL / "osm_poi.parquet")
     check("scraped", "OpenStreetMap places lie inside Bangkok", in_bangkok(poi["lat"], poi["lon"]), f"{len(poi):,} places")
+    rn = pd.read_parquet(EXTERNAL / "osm_road_nodes.parquet")
+    re_ = pd.read_parquet(EXTERNAL / "osm_road_edges.parquet")
+    check("scraped", "OpenStreetMap roads: nodes inside Bangkok, every edge has both ends and a length",
+          in_bangkok(rn["latitude"], rn["longitude"]) and re_["u"].isin(rn["node_id"]).all() and re_["v"].isin(rn["node_id"]).all()
+          and re_["length_m"].gt(0).mean() > 0.99, f"{re_.way_id.nunique():,} roads, {re_.length_m.sum() / 1000:,.0f} km")
     w = pd.read_parquet(EXTERNAL / "weather_hourly.parquet")
     hours = pd.date_range(WEEK_START, WEEK_END + pd.Timedelta("23h"), freq="h")
     check("scraped", "weather: every camera has all 168 hours, once each",
@@ -138,13 +143,28 @@ def main():
     # ---------- analyses ----------
     missing = [n for n in ANALYSES if not (PROJECT / "data" / "analysis" / n / "findings.json").exists()]
     check("analyses", "every analysis wrote its findings.json", not missing, ", ".join(missing) or f"{len(ANALYSES)} analyses")
+    nodes = pd.read_csv(PROJECT / "data" / "analysis" / "an_I_network" / "nodes.csv")
+    spread = pd.read_csv(PROJECT / "data" / "analysis" / "an_I_network" / "episode_spread.csv")
+    busy_eps = pd.read_csv(PROJECT / "data" / "analysis" / "an_H_anomaly" / "episodes.csv").query("kind == 'busy'")
+    check("analyses", "network: every camera on a road within 60 m, every busy episode classified",
+          len(nodes) == N_CAMERAS and nodes["snap_m"].le(60).all() and len(spread) == len(busy_eps),
+          f"max snap {nodes.snap_m.max():.0f} m, {len(spread)} episodes")
+    jcam = pd.read_csv(PROJECT / "data" / "analysis" / "an_J_complaints" / "per_camera.csv")
+    jf = json.loads((PROJECT / "data" / "analysis" / "an_J_complaints" / "findings.json").read_text())
+    check("analyses", "complaint density: every camera has a value above 0, and the density adds up to the report count",
+          len(jcam) == N_CAMERAS and jcam["jam_1km"].gt(0).all() and abs(jf["kde_integral_check"] - 1) < 0.1,
+          f"density total / reports = {jf['kde_integral_check']}")
+    kcam = pd.read_csv(PROJECT / "data" / "analysis" / "an_K_occupancy" / "per_camera.csv")
+    check("analyses", "occupancy: share of road covered is between 0 and 1 for every camera used",
+          len(kcam) >= 90 and kcam[["pm_occupancy", "day_occupancy"]].stack().between(0, 1).all(), f"{len(kcam)} cameras")
 
     # ---------- dashboard data ----------
     s = pd.read_parquet(DASH / "slots.parquet")
     check("dashboard", "slots.parquet = the analysis table (63,000 rows, same vehicle total)",
           len(s) == len(a) and int(s["total_vehicles"].sum()) == int(a["total_vehicles"].sum()))
-    check("dashboard", "traffic level is 0-3 exactly where a smoothed count exists",
-          s["level"].dropna().isin([0, 1, 2, 3]).all() and s["level"].isna().equals(s["smooth"].isna()))
+    check("dashboard", "traffic level is 0-3 exactly where a smoothed occupancy exists, and occupancy is 0-1",
+          s["level"].dropna().isin([0, 1, 2, 3]).all() and s["level"].isna().equals(s["occ_smooth"].isna())
+          and s["occ_smooth"].dropna().between(0, 1).all())
     dc = pd.read_parquet(DASH / "cameras.parquet")
     check("dashboard", "cameras.parquet has all 100 cameras with Thai names", len(dc) == N_CAMERAS and dc["name_th"].notna().all())
     fr = pd.read_csv(DASH / "frames" / "index.csv")

@@ -8,10 +8,18 @@ compare afternoon with other hours. We compare the SAME camera at the SAME hour 
 exp(coefficient) - 1 = % change in vehicles in that rain level vs a dry slot, holding camera,
 hour and weekday/weekend fixed.
 
+The same estimator is run on occupancy (vc_e12: share of the camera's road area covered by vehicles), y = log(0.01 +
+occupancy), because the dashboard answers "is the road busier?" with occupancy; counts are kept for the vehicle mix and
+for comparison. Output rain_effect_occupancy.csv, plus the dry mean occupancy so the effect can be shown as % of road.
+
 Uncertainty: rain is shared by nearby cameras at the same time, so frames are not independent.
 95% CIs come from a cluster bootstrap that resamples whole camera-days (700 clusters), and a
 leave-one-day-out check shows whether one day drives the result. With 7 days the number of
 independent rain events is small: the CIs are optimistic and the result is indicative.
+
+Wet road from the images (vc_e11, if present): one frame per camera per hour is called wet or dry by a zero-shot
+image model compared with the camera's own baseline; the same within estimator is run with "road wet" instead of
+the weather model's rain level, so rain is measured at the camera, not on an ~8 km grid.
 
 Also: dose-response by rain in the last 3 hours; vehicle mix in rain (motorcycle share);
 citizen flooding reports (Traffy) within 1 km and 2 h of a slot; and the weekend 15:00 dip.
@@ -22,10 +30,12 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from common import ANALYSIS, CLASSES, EXTERNAL, SERIES, TEXT2, load_ok, save, style, write_findings
+from common import ANALYSIS, CLASSES, EXTERNAL, PROJECT, SERIES, TEXT2, load_ok, save, style, write_findings
 
 OUT = ANALYSIS / "an_D_rain"
 LEVELS = ["light", "moderate", "heavy"]
+OCC = PROJECT / "data" / "vehicle_counting" / "vc_e12_road_segmentation" / "results" / "occupancy_seg.parquet"
+WET = PROJECT / "data" / "vehicle_counting" / "vc_e11_wet_road_hourly" / "results" / "wet_hourly.parquet"
 SEED = 531
 
 
@@ -77,6 +87,58 @@ def main():
     eff = pd.DataFrame(rows)
     eff.to_csv(OUT / "rain_effect.csv", index=False) if OUT.exists() else None
     f["rain_effect"] = eff.to_dict("records")
+
+    # same estimator on occupancy (how full the road is); +0.01 keeps empty roads finite in the log
+    o = ok.merge(pd.read_parquet(OCC, columns=["camera_id", "time_slot", "occupancy_seg"]), on=["camera_id", "time_slot"])
+    assert len(o) == len(ok) and o["occupancy_seg"].between(0, 1).all()
+    o["y"] = np.log(o["occupancy_seg"] + 0.01)
+    o["resid"] = within(o, "y")
+    occ_rows = []
+    for name, sub in [("all hours", o), ("daytime 06:10-18:30", o[o["light_period"] == "day"])]:
+        beta = ols(sub["resid"], sub[LEVELS])
+        boots = cluster_bootstrap(sub, LEVELS)
+        for i, lv in enumerate(LEVELS):
+            lo, hi = np.percentile(boots[:, i], [2.5, 97.5])
+            occ_rows.append({"sample": name, "rain_level": lv, "n_slots": int(sub[lv].sum()),
+                             "effect_pct": round(pct(beta[i]), 1), "ci_lo": round(pct(lo), 1), "ci_hi": round(pct(hi), 1)})
+    eff_occ = pd.DataFrame(occ_rows)
+    eff_occ.to_csv(OUT / "rain_effect_occupancy.csv", index=False)
+    f["rain_effect_occupancy"] = occ_rows
+    f["occupancy_dry_mean"] = round(float(o.loc[o["rain_level"] == "none", "occupancy_seg"].mean()), 4)
+    lodo_o = {}
+    for d in sorted(o["date"].unique()):
+        sub = o[o["date"] != d]
+        sub = sub.assign(resid=within(sub, "y"))
+        b = ols(sub["resid"], sub[LEVELS])
+        lodo_o[str(d)] = {lv: round(pct(b[i]), 1) for i, lv in enumerate(LEVELS)}
+    f["leave_one_day_out_occupancy"] = lodo_o
+    print("occupancy", eff_occ.to_string(), lodo_o)
+
+    # wet road seen in the image (vc_e11), same within estimator on the hourly frames
+    if WET.exists():
+        w = pd.read_parquet(WET, columns=["camera_id", "time_slot", "wet"])
+        sub = ok.merge(w, on=["camera_id", "time_slot"])
+        sub["wet"] = sub["wet"].astype(float)
+        wet_rows = []
+        for name, d in [("all hours", sub), ("daytime 06:10-18:30", sub[sub["light_period"] == "day"])]:
+            d = d.assign(resid=within(d, "y"))  # re-centred on the hourly frames only
+            b = ols(d["resid"], d[["wet"]])[0]
+            lo, hi = np.percentile(cluster_bootstrap(d, ["wet"])[:, 0], [2.5, 97.5])
+            wet_rows.append({"sample": name, "frames": len(d), "wet_frames": int(d["wet"].sum()),
+                             "effect_pct": round(pct(b), 1), "ci_lo": round(pct(lo), 1), "ci_hi": round(pct(hi), 1)})
+        f["wet_road_effect"] = wet_rows
+        f["wet_share_by_rain_level"] = sub.groupby("rain_level")["wet"].mean().round(3).to_dict()
+        lodo_w = {}
+        for d_ in sorted(sub["date"].unique()):
+            d = sub[sub["date"] != d_]
+            d = d.assign(resid=within(d, "y"))
+            lodo_w[str(d_)] = round(pct(ols(d["resid"], d[["wet"]])[0]), 1)
+        f["wet_road_leave_one_day_out"] = lodo_w
+        m = sub[sub["total_vehicles"] >= 5].copy()
+        m["moto"] = m["motorcycle"] / m["total_vehicles"]
+        r = within(m, "moto")
+        f["wet_road_motorcycle_share_change_pct_points"] = round(100 * float(r[m["wet"] == 1].mean() - r[m["wet"] == 0].mean()), 2)
+        print("wet road", wet_rows, lodo_w, f["wet_road_motorcycle_share_change_pct_points"])
 
     # leave-one-day-out (all hours)
     lodo = {}

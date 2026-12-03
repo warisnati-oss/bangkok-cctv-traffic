@@ -7,7 +7,7 @@ The dashboard never reads the 1.6 GB image set or runs a model: it reads these f
                          mean count, morning/evening rush, motorcycle share, anomaly episodes (an_H)
     districts.geojson    Bangkok district boundaries (OpenStreetMap)
     traffy.parquet       citizen traffic-jam / flooding reports (time, place, category)
-    tables/*.csv|json    results of analyses A-F and H, vehicle-counting evaluation and count checks (vc_e07),
+    tables/*.csv|json    results of analyses A-F and H-J, vehicle-counting evaluation and count checks (vc_e07),
                          sizes of the scraped data; check_data_quality.py adds quality_checks.csv afterwards
     method/              one night frame from the visual count check (vc_e07), for the method page
     frames/              sample frames for every camera, every day, at 08:00, 12:00, 17:20 and 20:00
@@ -15,13 +15,16 @@ The dashboard never reads the 1.6 GB image set or runs a model: it reads these f
                          model's boxes drawn (score >= 0.40)
     anomalies/           the 12 strongest "unusually busy" episodes: peak frame + same time another day
 
-Traffic level (for the map): each usable slot's count is smoothed over 30 minutes (centred,
->= 2 usable frames of 3) and compared with THAT camera's own week of smoothed values:
+Traffic level (map, overview, camera page): how full the road is (occupancy, vc_e12: share of the camera's road
+area covered by vehicle footprints), smoothed over 30 minutes (centred, >= 2 usable frames of 3, so an unusable frame between two usable ones still gets
+a level) and compared with
+THAT camera's own week of smoothed values:
     0 light       below the camera's 33rd percentile
     1 normal      33rd-80th percentile
     2 busy        80th-95th percentile
     3 very busy   top 5% of the camera's week
-Counts measure density (vehicles on screen), not speed, so "very busy" is not proof of a standstill.
+Occupancy measures road covered, not speed, so "very busy" is not proof of a standstill. occ_rel = occupancy / the
+camera's mean occupancy (for the overview curve and grid). (vc_e13 tried one city-wide set of cuts; not used.)
 
 Run with: myenv-macos/bin/python dsde_project/src/dashboard/build_dashboard_data.py
 """
@@ -54,6 +57,37 @@ def draw(path: Path, boxes: pd.DataFrame, scale: int = 2) -> Image.Image:
     return img
 
 
+OCC_CAMERA, OCC_TARGETS = 1132, [0.10, 0.20, 0.40]  # one view, three fullness levels (road area IoU with vc_e09 0.85)
+
+
+def occupancy_examples(frames: pd.DataFrame, dets: pd.DataFrame):
+    """method/occ_*.jpg: the same camera at about 10 / 20 / 40% road covered. Blue = road area (vc_e12),
+    orange = road cells covered by the lower half of a vehicle box, as occupancy counts them."""
+    GW, GH = 64, 36  # occupancy grid of vc_e09/vc_e12
+    mask = np.load(VC / "vc_e12_road_segmentation" / "results" / "road_masks_seg.npz")[str(OCC_CAMERA)]
+    f = frames[(frames["camera_id"] == OCC_CAMERA) & (frames["light_period"] == "day")]
+    rows = []
+    for k, target in enumerate(OCC_TARGETS):
+        r = f.loc[(f["occupancy_seg"] - target).abs().idxmin()]
+        img = Image.open(DATASET / r["file_path"]).convert("RGB")
+        w, h = img.size
+        cover = np.zeros((GH, GW), bool)
+        for b in dets[(dets["camera_id"] == OCC_CAMERA) & (dets["time_slot"] == r["time_slot"])].itertuples():
+            r0, r1 = int((b.y1 + b.y2) / 2 / h * GH), int(np.ceil(b.y2 / h * GH))
+            c0, c1 = int(b.x1 / w * GW), int(np.ceil(b.x2 / w * GW))
+            cover[r0:max(r1, r0 + 1), c0:max(c1, c0 + 1)] = True
+        ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        cw, ch = w / GW, h / GH
+        for (gy, gx), fill in [(rc, (60, 120, 230, 70)) for rc in zip(*np.nonzero(mask & ~cover))] + \
+                              [(rc, (240, 140, 40, 150)) for rc in zip(*np.nonzero(mask & cover))]:
+            d.rectangle([gx * cw, gy * ch, (gx + 1) * cw - 1, (gy + 1) * ch - 1], fill=fill)
+        Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB").resize((480, round(480 * h / w))) \
+            .save(OUT / "method" / f"occ_{k}.jpg", quality=85)
+        rows.append({"file": f"occ_{k}.jpg", "occupancy": round(float(r["occupancy_seg"]), 3),
+                     "vehicles": int(r["total_vehicles"]), "time_slot": r["time_slot"]})
+    pd.DataFrame(rows).to_csv(OUT / "method" / "occupancy_examples.csv", index=False)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -65,15 +99,25 @@ def main():
     a["rel"] = a["total_vehicles"] / a["camera_id"].map(a.loc[ok].groupby("camera_id")["total_vehicles"].mean())
     a = a.sort_values(["camera_id", "time_slot"]).reset_index(drop=True)
     ok = a["status"] == "ok"
-    a["smooth"] = (a.groupby(["camera_id", a["time_slot"].dt.date])["total_vehicles"]
-                   .transform(lambda v: v.rolling(3, center=True, min_periods=2).mean()))
+    occ = pd.read_parquet(VC / "vc_e12_road_segmentation" / "results" / "occupancy_seg.parquet")
+    a = a.merge(occ[["camera_id", "time_slot", "occupancy_seg"]], on=["camera_id", "time_slot"], how="left")
+    assert a.loc[ok, "occupancy_seg"].notna().all(), "usable frame without occupancy"
+    a.loc[~ok, "occupancy_seg"] = np.nan
+    a["occ_rel"] = a["occupancy_seg"] / a["camera_id"].map(a.groupby("camera_id")["occupancy_seg"].mean())
+    by_day = a.groupby(["camera_id", a["time_slot"].dt.date])
+    a["smooth"] = by_day["total_vehicles"].transform(lambda v: v.rolling(3, center=True, min_periods=2).mean())
+    a["occ_smooth"] = by_day["occupancy_seg"].transform(lambda v: v.rolling(3, center=True, min_periods=2).mean())
+    # a missing or white frame keeps a level when the frames 10 min before and after are usable (min_periods=2);
+    # thresholds still come from usable frames only
     a.loc[~ok, "smooth"] = np.nan
-    q = a.groupby("camera_id")["smooth"].quantile([0.33, 0.80, 0.95]).unstack()
+    q = a[ok].groupby("camera_id")["occ_smooth"].quantile([0.33, 0.80, 0.95]).unstack()
     q.columns = ["p33", "p80", "p95"]
     a = a.join(q, on="camera_id")
-    a["level"] = np.select([a["smooth"] >= a["p95"], a["smooth"] >= a["p80"], a["smooth"] >= a["p33"]], [3, 2, 1], 0).astype(float)
-    a.loc[a["smooth"].isna(), "level"] = np.nan
-    slots = a[["camera_id", "time_slot", "status", "light_period", "is_weekend", "rain_level", "precip_mm", "smooth", "level",
+    a["level"] = np.select([a["occ_smooth"] >= a["p95"], a["occ_smooth"] >= a["p80"], a["occ_smooth"] >= a["p33"]],
+                           [3, 2, 1], 0).astype(float)
+    a.loc[a["occ_smooth"].isna(), "level"] = np.nan
+    slots = a[["camera_id", "time_slot", "status", "light_period", "is_weekend", "rain_level", "precip_mm", "smooth",
+               "occ_smooth", "occ_rel", "level",
                "temperature_c", *CLASSES, "total_vehicles", "rel"]].copy()
     slots.to_parquet(OUT / "slots.parquet", index=False)
 
@@ -88,7 +132,7 @@ def main():
             .merge(mix, on="camera_id", how="left").merge(n_busy, on="camera_id", how="left"))
     cams["busy_episodes"] = cams["busy_episodes"].fillna(0).astype(int)
     cams["usable_frames"] = cams["camera_id"].map(a.loc[ok].groupby("camera_id").size())
-    cams = cams.join(q.round(2), on="camera_id")
+    cams = cams.join(q.round(4), on="camera_id")
     # Full Thai names (cctv_info.csv cuts Thai names at ~27 characters): written by hand from the
     # original Thai + the full English name, see data/manual/camera_names_th.csv
     names_th = pd.read_csv(PROJECT / "data" / "manual" / "camera_names_th.csv")
@@ -110,11 +154,23 @@ def main():
         "districts.csv": ANALYSIS / "an_B_spatial" / "districts.csv",
         "cluster_summary.csv": ANALYSIS / "an_C_clusters" / "cluster_summary.csv",
         "rain_effect.csv": ANALYSIS / "an_D_rain" / "rain_effect.csv",
+        "rain_effect_occupancy.csv": ANALYSIS / "an_D_rain" / "rain_effect_occupancy.csv",
+        "jam_topics.csv": ANALYSIS / "an_J_complaints" / "jam_topics.csv",
         "D_findings.json": ANALYSIS / "an_D_rain" / "findings.json",
         "share_by_hour.csv": ANALYSIS / "an_E_mix" / "share_by_hour.csv",
         "correlations.csv": ANALYSIS / "an_F_context" / "correlations.csv",
         "episodes.csv": ANALYSIS / "an_H_anomaly" / "episodes.csv",
         "H_findings.json": ANALYSIS / "an_H_anomaly" / "findings.json",
+        "spread_by_distance.csv": ANALYSIS / "an_I_network" / "spread_by_distance.csv",
+        "episode_spread.csv": ANALYSIS / "an_I_network" / "episode_spread.csv",
+        "episode_neighbours.csv": ANALYSIS / "an_I_network" / "episode_neighbours.csv",
+        "camera_pairs.csv": ANALYSIS / "an_I_network" / "camera_pairs.csv",
+        "I_findings.json": ANALYSIS / "an_I_network" / "findings.json",
+        "complaint_sites.csv": ANALYSIS / "an_J_complaints" / "per_site.csv",
+        "J_findings.json": ANALYSIS / "an_J_complaints" / "findings.json",
+        "occupancy_cameras.csv": ANALYSIS / "an_K_occupancy" / "per_camera.csv",
+        "K_findings.json": ANALYSIS / "an_K_occupancy" / "findings.json",
+        "road_seg_findings.json": VC / "vc_e12_road_segmentation" / "results" / "findings.json",
         "student_comparison.csv": VC / "vc_e05_full_training" / "results" / "summary.csv",
         "count_validation.json": VC / "vc_e07_count_validation" / "results" / "findings.json",
     }
@@ -136,6 +192,7 @@ def main():
         "traffy_reports": len(traffy_all),
         "traffy_near_camera": int(traffy_all["near_camera"].sum()),
         "traffy_jam_flood": int(traffy_all["category"].isin(["traffic_jam", "flooding"]).sum()),
+        "road_km": int(round(pd.read_parquet(ext / "osm_road_edges.parquet")["length_m"].sum() / 1000)),
     }
     (OUT / "tables" / "scraped_sizes.json").write_text(json.dumps(scraped, indent=2))
     for key in ["B_spatial", "C_clusters", "E_mix", "F_context"]:
@@ -177,6 +234,7 @@ def main():
             index.append({"camera_id": cam, "day": day_, "target_time": t_, "time_slot": r["time_slot"], "file": name,
                           **{c: int(r[c]) for c in CLASSES}, "total": int(r["total_vehicles"])})
     pd.DataFrame(index).to_csv(OUT / "frames" / "index.csv", index=False)
+    occupancy_examples(a[ok], dets)
 
     # anomaly pairs
     busy = ep[ep["kind"] == "busy"].sort_values("peak_z", ascending=False).head(12)

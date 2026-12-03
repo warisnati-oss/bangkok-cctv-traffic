@@ -1,6 +1,6 @@
 # Data quality report
 
-Generated 2026-10-30 22:47 by `src/check_data_quality.py`: **40 of 40 checks passed**.
+Generated 2026-12-03 17:36 by `src/check_data_quality.py`: **44 of 44 checks passed**.
 
 | area | check | result | detail |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Generated 2026-10-30 22:47 by `src/check_data_quality.py`: **40 of 40 checks pas
 | cameras | every camera has a full Thai name | ✅ pass |  |
 | scraped | OpenStreetMap: all 50 Bangkok districts | ✅ pass | 50 |
 | scraped | OpenStreetMap places lie inside Bangkok | ✅ pass | 1,799 places |
+| scraped | OpenStreetMap roads: nodes inside Bangkok, every edge has both ends and a length | ✅ pass | 10,956 roads, 2,358 km |
 | scraped | weather: every camera has all 168 hours, once each | ✅ pass | 16,800 rows |
 | scraped | weather values are physically plausible | ✅ pass | rain max 13.9 mm/h, 25.1-33.5 C |
 | scraped | Traffy reports: unique tickets inside the study week | ✅ pass | 7,243 reports |
@@ -38,9 +39,12 @@ Generated 2026-10-30 22:47 by `src/check_data_quality.py`: **40 of 40 checks pas
 | analysis table | every slot has camera attributes | ✅ pass |  |
 | analysis table | brightness is measured for every usable image | ✅ pass |  |
 | analysis table | no camera has more than 30% empty frames (a stuck camera or a failed detector) | ✅ pass | max 19.7% (camera 370) |
-| analyses | every analysis wrote its findings.json | ✅ pass | 7 analyses |
+| analyses | every analysis wrote its findings.json | ✅ pass | 10 analyses |
+| analyses | network: every camera on a road within 60 m, every busy episode classified | ✅ pass | max snap 46 m, 103 episodes |
+| analyses | complaint density: every camera has a value above 0, and the density adds up to the report count | ✅ pass | density total / reports = 1.002 |
+| analyses | occupancy: share of road covered is between 0 and 1 for every camera used | ✅ pass | 100 cameras |
 | dashboard | slots.parquet = the analysis table (63,000 rows, same vehicle total) | ✅ pass |  |
-| dashboard | traffic level is 0-3 exactly where a smoothed count exists | ✅ pass |  |
+| dashboard | traffic level is 0-3 exactly where a smoothed occupancy exists, and occupancy is 0-1 | ✅ pass |  |
 | dashboard | cameras.parquet has all 100 cameras with Thai names | ✅ pass |  |
 | dashboard | every sample frame listed in frames/index.csv exists | ✅ pass | 2,701 frames, 0 missing |
-| dashboard | dashboard data stays small enough to deploy (< 200 MB) | ✅ pass | 73 MB |
+| dashboard | dashboard data stays small enough to deploy (< 200 MB) | ✅ pass | 74 MB |

@@ -1,10 +1,68 @@
+# Look follows the SEATS design system (colours, type, radii); logo and icons are not used.
 [theme]
 base = "light"
-primaryColor = "#2a78d6"
-backgroundColor = "#fcfcfb"
-secondaryBackgroundColor = "#f0efec"
-textColor = "#0b0b0b"
-font = "sans serif"
+primaryColor = "#1A2340"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F8"
+textColor = "#11141C"
+borderColor = "#E4E7EF"
+linkColor = "#1A2340"
+# Fonts are self-hosted in dashboard/static/fonts (SIL Open Font License). Thai glyphs come from IBM Plex Sans Thai /
+# Noto Serif Thai under the same family names, via unicodeRange. A Google Fonts URL list here breaks the whole theme.
+font = "Plus Jakarta Sans, sans-serif"
+headingFont = "Fraunces, serif"
+baseFontWeight = 500
+headingFontWeights = [700, 700, 700]
+baseRadius = "1rem"
+buttonRadius = "full"
+# traffic levels keep their own colours (markdown :green[●] etc. in the dashboard)
+greenColor = "#0ca30c"
+greenTextColor = "#0ca30c"
+yellowColor = "#fab219"
+yellowTextColor = "#fab219"
+orangeColor = "#ec835a"
+orangeTextColor = "#ec835a"
+redColor = "#d03b3b"
+redTextColor = "#d03b3b"
+grayTextColor = "#5A6072"
+# info boxes in Midnight on a pale Midnight tint instead of Streamlit blue
+blueBackgroundColor = "#E6E9F2"
+blueTextColor = "#1A2340"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/jakarta-latin.woff2"
+weight = "500 800"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plexthai-500.woff2"
+weight = "500"
+unicodeRange = "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plexthai-600.woff2"
+weight = "600"
+unicodeRange = "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plexthai-700.woff2"
+weight = "700"
+unicodeRange = "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
+
+[[theme.fontFaces]]
+family = "Fraunces"
+url = "app/static/fonts/fraunces-latin.woff2"
+weight = "600 700"
+
+[[theme.fontFaces]]
+family = "Fraunces"
+url = "app/static/fonts/notoserifthai-thai.woff2"
+weight = "600 700"
+unicodeRange = "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
 
 [server]
 headless = true
+enableStaticServing = true

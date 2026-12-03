@@ -29,6 +29,10 @@ one particular day.
 - **Most places are busy all day, not only at rush hour.** The cameras fall into three daily patterns: 58 all-day busy,
   36 evening peak (closest to rail stations and malls, busy into the night) and only 6 pure commuter roads with sharp
   morning and evening peaks and empty weekends.
+- **Many vehicles is not the same as a full road.** Measured as the share of the road covered by vehicles, the fullest
+  roads in the evening are Gesagomon Intersection (half the road covered with only 18 vehicles), Thiam Ruam Mit Road and
+  Buk Khalo Intersection. 8 roads, e.g. Buk Khalo, Sam Yan and Ratchada-Ratchaphruek, are full every evening but no
+  busier than their own normal, so comparing a camera with itself does not flag them.
 
 ## 3. What is on the road
 
@@ -39,8 +43,13 @@ one particular day.
 
 ## 4. Rain barely changes how crowded roads look
 
-- At the same camera, hour and day type, light and moderate rain leave the count unchanged (-2% to 0%). Heavy rain
-  adds about **5% (+0.6 vehicles per frame)**, and that estimate is uncertain (only 126 frames of heavy rain).
+- At the same camera, hour and day type, light and moderate rain leave the road as full as when dry (vehicles cover
+  about 15% of the road in frame either way). Heavy rain: **16.4% instead of 15.2%** of the road covered, uncertain
+  (only 126 frames of heavy rain, 102 of them one Saturday midday). Counting vehicles instead gives the same answer
+  (heavy rain +0.6 vehicles per frame, also uncertain).
+- Rain seen in the camera images (wet road) is much sharper than the weather model: a few city-wide afternoon storms
+  (Sat-Mon) instead of drizzle every day. With a wet road the count is about 7% lower, but the counting model also misses
+  more vehicles in rain, so this does not show that fewer people travel.
 - Rain and citizen flooding reports rise and fall together day by day (r = 0.74): two independent sources agree.
 - Why so little effect: fewer trips and slower driving pull in opposite directions in a snapshot count, and the
   weather data (~8 km grid) misses local storms.
@@ -50,25 +59,35 @@ one particular day.
 - "Unusual congestion" = clearly more vehicles than at the same time on other days, for at least 20 minutes
   (e.g. a crash, a breakdown, flooding, an event). We found **103 episodes at 48 cameras** in 7 days.
 - **What an episode does:** the count jumps from about **9 to 21 vehicles (2.4×)** and lasts about **30 minutes**
-  (8% last an hour or more). 84% reach the "very busy" level. Half happen in rush hours, most often at 17:00, when the road
+  (8% last an hour or more). 78 of 103 reach the "very busy" level. Half happen in rush hours, most often at 17:00, when the road
   is already full.
 - **They are real events:** during episodes a citizen traffic-jam or flooding report on Traffy Fondue within 500 m is
   **3× more likely** than at other times (not chance: p = 0.008). Reported episodes are heavier (+183% vs +136%).
+- **The road is really full:** in 69 of 91 episodes the road is among the fullest quarter of the city's daytime frames,
+  so an episode is a real jam, not only more vehicles than usual on an empty road.
 - **But 96 of 103 episodes were never reported.** Automatic detection from existing cameras could flag incidents for
   the city long before, or without, a citizen report.
+- **Almost always local:** 77 of 90 episodes (with an imaged neighbour) stay at one camera; only 17 of 411 nearby
+  cameras were busy at the same time, mostly other views of the same intersection or within 500 m. That is too few to
+  say congestion spreads (shared causes such as storms also make far-apart cameras busy together), so an alert is
+  about that spot.
+- **Complaints point to different places:** traffic-jam reports cluster in the centre (Ramkhamhaeng-Rama 9, Henri Dunant,
+  Sam Yan, Silom), but the places the cameras see unusually busy most often are not the ones with the most complaints.
+  12 often-busy sites get few complaints (e.g. Vajira Intersection, Ratchadaphisek Road at the Criminal Court).
+  Ranking intersections by complaints alone would miss them.
 
 ## Who can use this
 
 - **Commuters:** shift evening trips to after 18:30-19:00 and morning trips to before 07:00; on weekends avoid midday.
 - **The city (BMA):** the existing CCTV network can count traffic and detect unusual congestion automatically; most
-  of what it detects is never reported by citizens. The commuter corridors in section 2 are the first places to look at
+  of what it detects is never reported by citizens, and almost all of it is local (one spot). The commuter corridors in section 2 are the first places to look at
   for evening traffic measures.
 
 ## Limits
 
 - One week in August (rainy season), with one weekend and no public holidays; results describe this week.
 - One frame every 10 minutes: counts show crowding, not speed or flow.
-- Counts come from our model trained on automatic labels (no hand labels). Checked by eye, it almost never counts
+- Counts come from our model trained on automatic labels (no hand labels). In a sample check by Claude (a multimodal LLM), not true accuracy and not exactly repeatable, it almost never counts
   something that is not a vehicle but misses about 1 vehicle in 5 (parked, distant, night-time motorcycles).
   Comparisons of each camera with itself are not affected, and the findings stay the same when the model's
   threshold is changed. The exception is day against night: the model misses more at night, so the drop after

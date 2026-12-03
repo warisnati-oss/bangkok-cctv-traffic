@@ -70,7 +70,7 @@ Integrating several relevant sources may earn extra points.
 
 ## Submission Checklist
 
-- [ ] Group created in MCV (by 31 Oct 2026)
+- [x] Group created in MCV (by 31 Oct 2026)
 - [ ] Data engineering pipeline (cleaning and prep, ideally orchestrated)
 - [ ] Newly trained model / analysis (not the midterm model)
 - [ ] Web scraping: 3 or more simple sources, or 1 or more interactive sources

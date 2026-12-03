@@ -15,7 +15,7 @@
    Traffy reports are few and often filed late, so this is a weak test either way.
 4. Top episodes listed with nearby reports and the frame at the peak, for visual review.
 
-Output: data/analysis/an_H_anomaly/
+Output: data/analysis/an_H_anomaly/ (slot_scores.parquet: smoothed observed/expected count and z per camera slot)
 """
 import numpy as np
 import pandas as pd
@@ -186,6 +186,8 @@ def main():
         sheet.save(OUT / "H3_top_busy_episodes.png")
 
     episodes.sort_values("peak_z", ascending=False).to_csv(OUT / "episodes.csv")
+    # per-slot scores for analysis I (do anomalies spread to neighbouring cameras?)
+    a[["camera_id", "time_slot", "obs_s", "exp_s", "z", "flag", "episode"]].to_parquet(OUT / "slot_scores.parquet", index=False)
     write_findings(OUT, f)
     for k in ["slots_scored", "episodes", "episode_slots", "cameras_with_busy_episode", "reports_used",
               "cameras_with_report_within_500m", "report_rate", "busy_vs_normal_rate_ratio", "permutation_p_value",

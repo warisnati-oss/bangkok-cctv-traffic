@@ -13,7 +13,7 @@ This document explains how we turned 60,467 CCTV images into vehicle counts: whi
 - **Result on 20 cameras never used in training:** the student matches the teacher's counts within **1.9 vehicles per frame** on average (frames hold 12.7 vehicles on average), with an overall bias of **-2.4%**. Fine-tuning cut the error from 3.1 to 1.9 vehicles per frame and the undercount from 13.8% to 2.4%, compared with the same kind of model without training.
 - **Checked beyond the teacher (vc_e07):**
   - An independent detector that is not part of the teacher (Grounding DINO) agrees with the student as well as with the teacher.
-  - Checked by eye on 24 test frames, the student almost never boxes something that is not a vehicle (precision 0.99), but it **misses about 1 vehicle in 5**. Most of the misses are parked, distant or night-time vehicles, more at night (~25%) than by day (~11-16%).
+  - In a sample check by Claude (a multimodal LLM), not true accuracy and not exactly repeatable, on 24 test frames the student almost never boxes something that is not a vehicle (precision 0.99), but it **misses about 1 vehicle in 5**. Most of the misses are parked, distant or night-time vehicles, more at night (~25%) than by day (~11-16%).
   - The dashboard's headline findings stay the same at count thresholds 0.30-0.50.
 - **Totals:** 751,953 vehicles counted, 12.4 per frame: cars 73.6%, motorcycles 16.5%, trucks 7.6%, buses 2.3%.
 
@@ -67,7 +67,7 @@ Each model's boxes were cut at its library's usual threshold (YOLO 0.25, RF-DETR
 | Grounding DINO (4 classes) | 1,212 | 0.836 | 0.122 | 0.63 s |
 | YOLO11-x 352 px | 1,086 | 0.763 | 0.076 | 0.03 s |
 
-**Visual review:** 40 random boxes found by only one model, per model. Real vehicles: RF-DETR-L 31/40, YOLO26-x TTA 28/40, YOLO26-x 27/40, Grounding DINO 24/40, YOLO11-x 21/40.
+**Visual review (by Claude, as above):** 40 random boxes found by only one model, per model. Real vehicles: RF-DETR-L 31/40, YOLO26-x TTA 28/40, YOLO26-x 27/40, Grounding DINO 24/40, YOLO11-x 21/40.
 
 ![Five models on a crowded intersection](images/vehicle_counting/vc_e01_panels_crowded_intersection.png)
 *Crowded intersection (camera 277): YOLO26-x at 1280 px boxes ~39 vehicles including distant ones; RF-DETR-L only 19. YOLO11-x boxes a building as a bus; TTA boxes the timestamp text as a truck.*
@@ -104,7 +104,7 @@ Two models agreeing is strong evidence, so agreed boxes are kept even at low con
 | **ens_v1** | **2,203** | **0.999** | **254** | **11.0** |
 | ens_v1 with YOLO TTA | 2,526 | 0.999 | 320 | 12.6 |
 
-**Visual review of what ens_v1 adds** (40 crops per group):
+**Visual review of what ens_v1 adds** (by Claude, as above; 40 crops per group):
 - boxes both models agree on, though each alone would discard them: ~31/40 real, 0 false
 - RF-DETR-only boxes: ~30/40 real
 - YOLO-only boxes: ~26/40 real
@@ -207,7 +207,7 @@ The student counted all **60,467** usable frames in ~33 minutes (0.033 s per fra
 - Weekday morning (07-08h) and evening (17h) peaks; much quieter weekend mornings.
 - Day 13.3, dusk 10.1, night 7.9 vehicles per frame. Within the night period, counts are not correlated with image brightness (median correlation -0.07 per camera), so the night drop reflects less traffic, not darker images hiding vehicles.
 - Camera averages range from 3.1 to 30.8 vehicles per frame; no camera is stuck at zero (none has more than 30% empty frames).
-- **Sudden drops** (≥ 10 vehicles falling to ≤ 20% of that within 10 minutes) occur in 1.7% of consecutive frame pairs. Visual check of 32: ~25 real (traffic-light cycles, queues clearing), 3 corrupted images that cleaning step 2 missed, 2 views blocked by a bus beside the camera, 2 unclear (wet night glare).
+- **Sudden drops** (≥ 10 vehicles falling to ≤ 20% of that within 10 minutes) occur in 1.7% of consecutive frame pairs. Visual check of 32 by Claude (a multimodal LLM): ~25 real (traffic-light cycles, queues clearing), 3 corrupted images that cleaning step 2 missed, 2 views blocked by a bus beside the camera, 2 unclear (wet night glare).
 
 ![Sample of sudden drops](images/vehicle_counting/vc_e06_sudden_drops.png)
 *The frame after each sudden drop. Most show genuinely empty roads after a signal change; crops 11 and 20 (camera 556, grey smears) and 21 (green corruption) are corrupted images.*
@@ -233,14 +233,14 @@ Grounding DINO (from vc_e01) is a different kind of model: open-vocabulary, with
 
 **Reading:** judged by a model that had no part in training, the student is as good as the teacher, and finds more of the independent model's vehicles than either single teacher model.
 
-### 2. Visual audit (counts checked by eye)
+### 2. Visual audit (sample checked by Claude, a multimodal LLM)
 
 **Frames:** 24 frames from the 20 test cameras (never used in training), 6 each of day, rainy day, dusk and night, chosen at random.
 
 **Method:**
 - Each frame was shown enlarged, raw next to the student's boxes.
 - Each frame was judged for **false boxes** (not a vehicle, or one vehicle boxed twice) and **missed vehicles** (visible but not boxed, including parked ones).
-- Like the earlier reviews, the judging was done by the AI assistant (Claude) by looking at the images.
+- Like the earlier reviews, the judging was done by the AI assistant (Claude, a multimodal LLM) by looking at the images. It is not true accuracy, and a second run could give somewhat different numbers.
 - Judgements and notes per frame are in `results/visual_audit.csv`.
 
 | condition | frames | student boxes | false boxes | missed | precision | recall | count bias |
@@ -298,7 +298,7 @@ Every frame was recounted at score thresholds 0.30, 0.40 (used) and 0.50 from th
 1. **No hand-labelled accuracy.** Model scores measure agreement with the automatic teacher; consistent teacher errors are inherited. The visual audit in vc_e07 (24 frames) suggests the model misses about 1 vehicle in 5 (parked, distant, night-time motorcycles) and almost never boxes a non-vehicle.
 2. **Per-frame counts are noisy** (±1.9 vehicles on 12.7 against the teacher), but averages over hours, days or cameras are stable and their **pattern** does not change with the count threshold (vc_e07); single frames are not reliable.
 3. **Rare classes are weakest:** bus and truck are confused with cars and vans (AP50 ~0.69-0.71); some white vans are labelled bus.
-4. **Night and rain:** motorcycle riders in dark, rainy scenes are sometimes missed by the teacher, so also by the student. Dusk has the highest count error against the teacher (2.3 vehicles per frame), and by eye the undercount at dusk and night (~25%) is about twice the daytime one (~11-16%), so day-night comparisons overstate the drop after dark.
+4. **Night and rain:** motorcycle riders in dark, rainy scenes are sometimes missed by the teacher, so also by the student. Dusk has the highest count error against the teacher (2.3 vehicles per frame), and in the Claude sample check the undercount at dusk and night (~25%) is about twice the daytime one (~11-16%), so day-night comparisons overstate the drop after dark.
 5. **~50 corrupted frames** (< 0.1%) not caught by cleaning step 2 are counted as nearly empty (estimated from the sudden-drop check).
 6. **Only 4 classes:** Thai-specific vehicles (tuk-tuks, songthaews, pickups) are counted as car, truck or bus.
 7. **A count is a snapshot** (vehicles visible at one moment every 10 minutes), a measure of how crowded the road is, not of traffic flow (vehicles per hour). Each camera sees a different stretch of road, so compare each camera with itself rather than raw counts between cameras.

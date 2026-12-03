@@ -14,9 +14,10 @@ nobody reports.
 | Component | What we did | Documentation |
 |---|---|---|
 | Data engineering | Index and validate every frame, flag blank / test-pattern / glitched images, put frames on a 10-minute grid, fix camera names and locations, add image features and weather; one-command pipeline ending in 40 automatic data quality checks | [DATA_CLEANING.md](document/pipeline_info/DATA_CLEANING.md) |
-| Web scraping (5 sources) | OpenStreetMap districts and places (Overpass API), Open-Meteo hourly weather, Thai public holidays (Google Calendar ICS), Traffy Fondue citizen reports | [WEB_SCRAPING.md](document/pipeline_info/WEB_SCRAPING.md) |
-| New model | Teacher-student training: two large pretrained detectors (YOLO26-x + RF-DETR-L) label ~6,000 frames automatically; we train RF-DETR-Small on those labels and count all 60,467 usable frames; counts checked against an independent detector, by eye and for threshold sensitivity | [VEHICLE_COUNTING.md](document/pipeline_info/VEHICLE_COUNTING.md), [EXPERIMENT_LOG.md](data/vehicle_counting/EXPERIMENT_LOG.md) |
-| Data science | Daily patterns, places, clustering of cameras, rain effect, vehicle mix, surroundings, unusual congestion checked against citizen reports (analyses A-F and H) | [ANALYSIS.md](document/pipeline_info/ANALYSIS.md) |
+| Web scraping (6 datasets, 4 providers) | OpenStreetMap districts, places and main roads (Overpass API), Open-Meteo hourly weather, Thai public holidays (Google Calendar ICS), Traffy Fondue citizen reports | [WEB_SCRAPING.md](document/pipeline_info/WEB_SCRAPING.md) |
+| New model | Teacher-student training: two large pretrained detectors (YOLO26-x + RF-DETR-L) label ~6,000 frames automatically; we train RF-DETR-Small on those labels and count all 60,467 usable frames; counts checked against an independent detector, by a Claude (multimodal LLM) sample check and for threshold sensitivity | [VEHICLE_COUNTING.md](document/pipeline_info/VEHICLE_COUNTING.md), [EXPERIMENT_LOG.md](data/vehicle_counting/EXPERIMENT_LOG.md) |
+| Image features (pilots) | Occupancy (how full the road is, from the saved boxes) and a zero-shot wet-road detector (SigLIP 2) that gives rain per camera per hour; no hand labels; wet road used in the rain analysis (D); road segmentation (Mask2Former) checks the road area for occupancy, used in analysis K | [IMAGE_FEATURES.md](document/pipeline_info/IMAGE_FEATURES.md) |
+| Data science | Daily patterns, places, clustering of cameras, rain effect, vehicle mix, surroundings, unusual congestion checked against citizen reports, whether it spreads along the road network, whether complaint hotspots match measured congestion, and how full the road is (analyses A-F and H-K) | [ANALYSIS.md](document/pipeline_info/ANALYSIS.md) |
 | BI dashboard | Streamlit app in Thai and English: overview, traffic map, camera explorer, weather, unusual congestion, method | [DASHBOARD.md](document/pipeline_info/DASHBOARD.md) |
 | Insights | The main findings in plain language | [INSIGHTS.md](document/INSIGHTS.md) |
 
@@ -28,8 +29,8 @@ src/
   step1-step8_*.py       data cleaning and preparation
   check_data_quality.py  data quality checks (last pipeline stage)
   scrape/                web scraping
-  vehicle_counting/      model experiments vc_e01-vc_e07 (teacher, pseudo labels, student training, counting, count checks)
-  analysis/              analyses A-F and H
+  vehicle_counting/      model experiments vc_e01-vc_e12 (teacher, pseudo labels, student training, counting, count checks, image features)
+  analysis/              analyses A-F and H-K
   dashboard/             packs the data the dashboard reads
 dashboard/
   app.py                 the Streamlit app
@@ -38,7 +39,7 @@ data/
   manual/                hand-checked camera name fixes and full Thai camera names
   external/              scraped data
   processed/             cleaned tables; slot_analysis.parquet is the analysis table (63,000 camera x 10-min slots)
-  analysis/              results of analyses A-F and H
+  analysis/              results of analyses A-F and H-K
   quality_report/        result of the data quality checks
   vehicle_counting/      experiment log, evaluation results, vehicle counts and boxes per frame
 document/                project notes and the documentation of every phase

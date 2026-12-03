@@ -1,0 +1,166 @@
+{
+  "cameras": 100,
+  "cameras_with_road_area_ge_50_cells": 100,
+  "road_share_of_frame_median": 0.4315,
+  "mask_iou_split_week": {
+    "median": 0.8374999999999999,
+    "p10": 0.6536000000000001
+  },
+  "within_camera_spearman_occ_vs_count": {
+    "median": 0.794,
+    "min": 0.388
+  },
+  "across_cameras_spearman_pm_occupancy_vs_pm_count": 0.644,
+  "occupancy_by_count_decile": [
+    {
+      "count_decile": 0,
+      "total_vehicles": 4.648,
+      "occupancy": 0.064
+    },
+    {
+      "count_decile": 1,
+      "total_vehicles": 7.712,
+      "occupancy": 0.102
+    },
+    {
+      "count_decile": 2,
+      "total_vehicles": 9.519,
+      "occupancy": 0.127
+    },
+    {
+      "count_decile": 3,
+      "total_vehicles": 11.011,
+      "occupancy": 0.145
+    },
+    {
+      "count_decile": 4,
+      "total_vehicles": 12.377,
+      "occupancy": 0.163
+    },
+    {
+      "count_decile": 5,
+      "total_vehicles": 13.746,
+      "occupancy": 0.181
+    },
+    {
+      "count_decile": 6,
+      "total_vehicles": 15.161,
+      "occupancy": 0.202
+    },
+    {
+      "count_decile": 7,
+      "total_vehicles": 16.75,
+      "occupancy": 0.221
+    },
+    {
+      "count_decile": 8,
+      "total_vehicles": 18.929,
+      "occupancy": 0.256
+    },
+    {
+      "count_decile": 9,
+      "total_vehicles": 23.466,
+      "occupancy": 0.323
+    }
+  ],
+  "fullest_pm": [
+    {
+      "camera_id": 630,
+      "location_en": "Gesagomon Intersection",
+      "pm_occupancy": 0.476,
+      "pm_count": 17.708
+    },
+    {
+      "camera_id": 112,
+      "location_en": "near the police box on Thiam Ruam Mit Road",
+      "pm_occupancy": 0.473,
+      "pm_count": 39.708
+    },
+    {
+      "camera_id": 82,
+      "location_en": "Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road",
+      "pm_occupancy": 0.459,
+      "pm_count": 27.446
+    },
+    {
+      "camera_id": 26,
+      "location_en": "Buk Khalo Intersection (Charoen Nakhon Road side)",
+      "pm_occupancy": 0.434,
+      "pm_count": 29.738
+    },
+    {
+      "camera_id": 123,
+      "location_en": "Ratchada-Lat Phrao Intersection (Ratchadaphisek Road side)",
+      "pm_occupancy": 0.408,
+      "pm_count": 14.892
+    },
+    {
+      "camera_id": 1195,
+      "location_en": "Near the police box on Mahai Sawan Road (Inbound)",
+      "pm_occupancy": 0.391,
+      "pm_count": 27.092
+    },
+    {
+      "camera_id": 75,
+      "location_en": "Under the overpass on Narathiwas Road",
+      "pm_occupancy": 0.387,
+      "pm_count": 31.169
+    },
+    {
+      "camera_id": 125,
+      "location_en": "Ratchada-Lat Phrao Intersection (Lat Phrao Road side)",
+      "pm_occupancy": 0.383,
+      "pm_count": 20.231
+    }
+  ],
+  "most_vehicles_pm": [
+    {
+      "camera_id": 112,
+      "location_en": "near the police box on Thiam Ruam Mit Road",
+      "pm_occupancy": 0.473,
+      "pm_count": 39.708
+    },
+    {
+      "camera_id": 277,
+      "location_en": "Footbridge near Soi Rang Nam on Phayathai Road",
+      "pm_occupancy": 0.255,
+      "pm_count": 38.231
+    },
+    {
+      "camera_id": 75,
+      "location_en": "Under the overpass on Narathiwas Road",
+      "pm_occupancy": 0.387,
+      "pm_count": 31.169
+    },
+    {
+      "camera_id": 11,
+      "location_en": "Traffic Lights near Soi Rajavithi 6 on Rajavithi Road",
+      "pm_occupancy": 0.268,
+      "pm_count": 31.092
+    },
+    {
+      "camera_id": 250,
+      "location_en": "Footbridge near Soi Phetchaburi 38 on Phetchaburi Road",
+      "pm_occupancy": 0.368,
+      "pm_count": 30.4
+    },
+    {
+      "camera_id": 1112,
+      "location_en": "Sutthisan Intersection",
+      "pm_occupancy": 0.358,
+      "pm_count": 29.877
+    },
+    {
+      "camera_id": 26,
+      "location_en": "Buk Khalo Intersection (Charoen Nakhon Road side)",
+      "pm_occupancy": 0.434,
+      "pm_count": 29.738
+    },
+    {
+      "camera_id": 599,
+      "location_en": "Surasak Intersection",
+      "pm_occupancy": 0.267,
+      "pm_count": 28.123
+    }
+  ]
+}

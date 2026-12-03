@@ -1,0 +1,28 @@
+{
+  "frames": 10090,
+  "wet_share": 0.131,
+  "wet_share_by_rain_level": {
+    "heavy": 0.0,
+    "light": 0.189,
+    "moderate": 0.167,
+    "none": 0.025
+  },
+  "wet_share_by_light": {
+    "day": 0.128,
+    "night": 0.155
+  },
+  "wet_share_by_day": {
+    "Fri 28": 0.042,
+    "Mon 31": 0.26,
+    "Sat 29": 0.313,
+    "Sun 30": 0.252,
+    "Thu 27": 0.005,
+    "Tue 25": 0.023,
+    "Wed 26": 0.006
+  },
+  "p_other_wet_given_wet_by_distance": {
+    "0-2 km": 0.752,
+    "2-5 km": 0.735,
+    "5-30 km": 0.675
+  }
+}
