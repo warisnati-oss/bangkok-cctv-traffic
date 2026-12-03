@@ -1034,8 +1034,8 @@ def page_anomalies():
     n_rush, peak_h = int(b["hour"].isin([7, 8, 16, 17, 18]).sum()), int(b["hour"].mode()[0])
     st.html(fact_tiles([
         (t("รถในภาพ", "Vehicles in frame"), t(f"{exp_:.0f} → {obs:.0f} คัน", f"{exp_:.0f} → {obs:.0f}"),
-         t(f"ปกติ → ตอนเกิดเหตุ ({len(b)} ครั้ง ที่กล้อง {h['cameras_with_busy_episode']} ตัว)",
-           f"usual → during ({len(b)} episodes at {h['cameras_with_busy_episode']} cameras)")),
+         t(f"เวลาเดียวกันของวันอื่น → ตอนเกิดเหตุ ({len(b)} ครั้ง ที่กล้อง {h['cameras_with_busy_episode']} ตัว)",
+           f"same time on other days → during ({len(b)} episodes at {h['cameras_with_busy_episode']} cameras)")),
         (t("นานแค่ไหน", "How long"), t(f"ราว {minutes:.0f} นาที", f"about {minutes:.0f} min"),
          t(f"{n_long} ครั้งนาน 1 ชั่วโมงขึ้นไป", f"{n_long} lasted an hour or more")),
         (t("รุนแรงแค่ไหน", "How severe"), t(f"{n_red} จาก {len(b)} ครั้ง", f"{n_red} of {len(b)}"),
