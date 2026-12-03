@@ -12,12 +12,12 @@ its own average, and every camera counts equally in city-wide figures.
 
 | | Finding | What it means |
 |---|---|---|
-| Weekday evening | The busiest time of the whole week is **17:00-17:30**. After 18:30 traffic falls fast: **32% lower at 18:30, 45% lower at 19:00** | Leaving at 19:00 instead of 17:00 means at least a third fewer vehicles on the road (the model misses more after dark, see Limits) |
-| Weekday morning | The morning peak (07:30) is smaller than the evening one. **06:30 has 23% fewer vehicles**, after 09:00 12% fewer | Leave before 07:00 |
-| Weekends | Busiest at **11:00-14:30, not in the evening**. 07:00 has 51% fewer vehicles than the weekend peak, and the weekend peak is 21% below the weekday peak | Go out early; midday is the weekend's rush hour |
-| Night | After 19:00 roads are light almost everywhere, every day | |
+| Weekday evening | Roads are fullest at **16:30-18:30**, worst around 17:00, the fullest time of the whole week. After **19:30** roads are clearly emptier | Leave before 16:30 or after 19:30 |
+| Weekday morning | Full at **07:30-08:30**, a smaller peak than the evening | Leave before 07:00, or after 09:00 |
+| Weekends | No morning rush; roads are full from **10:30 to 18:30** (both weekend afternoons of this week had storms) | Go before 10:30; midday is the weekend's rush hour |
+| Night | After 19:30 roads are light almost everywhere, every day | |
 
-Every weekday shows the same busy hours (around 07:00-08:00 and 16:00-18:00), so the advice is about a routine, not
+Times use how full the road is (share of the road in frame covered by vehicles, each camera against its own weekly average, every camera weighted equally), as on the dashboard. Every weekday shows the same busy hours (around 07:30-08:30 and 16:30-18:30), so the advice is about a routine, not
 one particular day.
 
 ## 2. Where traffic builds up
@@ -50,7 +50,7 @@ one particular day.
 - Rain seen in the camera images (wet road) is much sharper than the weather model: a few city-wide afternoon storms
   (Sat-Mon) instead of drizzle every day. With a wet road the count is about 7% lower, but the counting model also misses
   more vehicles in rain, so this does not show that fewer people travel.
-- Rain and citizen flooding reports rise and fall together day by day (r = 0.74): two independent sources agree.
+- Rain and citizen flooding reports rise and fall together day by day (r = 0.73): two independent sources agree.
 - Why so little effect: fewer trips and slower driving pull in opposite directions in a snapshot count, and the
   weather data (~8 km grid) misses local storms.
 
@@ -78,7 +78,7 @@ one particular day.
 
 ## Who can use this
 
-- **Commuters:** shift evening trips to after 18:30-19:00 and morning trips to before 07:00; on weekends avoid midday.
+- **Commuters:** on weekday evenings leave before 16:30 or after 19:30, in the morning before 07:00; at weekends go before 10:30.
 - **The city (BMA):** the existing CCTV network can count traffic and detect unusual congestion automatically; most
   of what it detects is never reported by citizens, and almost all of it is local (one spot). The commuter corridors in section 2 are the first places to look at
   for evening traffic measures.
@@ -90,7 +90,7 @@ one particular day.
 - Counts come from our model trained on automatic labels (no hand labels). In a sample check by Claude (a multimodal LLM), not true accuracy and not exactly repeatable, it almost never counts
   something that is not a vehicle but misses about 1 vehicle in 5 (parked, distant, night-time motorcycles).
   Comparisons of each camera with itself are not affected, and the findings stay the same when the model's
-  threshold is changed. The exception is day against night: the model misses more at night, so the drop after
-  dark is somewhat overstated (19:00 is roughly 35%, not 45%, below the evening peak). Buses and trucks are the
+  threshold is changed. The exception is day against night: the model misses more at night, so vehicle counts
+  after dark are somewhat low and a day-night comparison of counts overstates the drop. Buses and trucks are the
   least reliable classes.
 - Weather is a model estimate on an ~8 km grid; Traffy reports are few and often filed late.

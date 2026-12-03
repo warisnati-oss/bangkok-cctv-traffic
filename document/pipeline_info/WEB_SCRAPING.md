@@ -302,7 +302,7 @@ The API's own category field (`problem_type_abdul`) is **empty** for every repor
 | Sun 30 Aug | 6.3 | 24 | 3.6% |
 | Mon 31 Aug | 14.8 | 34 | 4.4% |
 
-Correlation between daily rain and flooding reports: **r = 0.74**. These are two completely independent sources (a weather model and citizens' reports), so this supports both datasets. With only 7 days it is indicative, not proof. Flooding reports peak in the afternoon (14:00–17:00), matching the afternoon rain.
+Correlation between daily rain and flooding reports: **r = 0.73** (as computed on the dashboard). These are two completely independent sources (a weather model and citizens' reports), so this supports both datasets. With only 7 days it is indicative, not proof. Flooding reports peak in the afternoon (14:00–17:00), matching the afternoon rain.
 
 One report lies outside Bangkok (Pathum Thani, 14.06 N 100.14 E). It is far from every camera, so no analysis uses it; the pipeline's quality checks confirm this on every run.
 
